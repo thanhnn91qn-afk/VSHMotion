@@ -19,8 +19,10 @@ import { pickArt } from "./art.mjs";
 import { assertScenes } from "./scene-check.mjs";
 import { resolveOutDir, outBaseName } from "./out-dir.mjs";
 import { assemble } from "./assemble.mjs";
-import { phraseCues } from "./wordsync.mjs";
+import { phraseCues, subtitleCues } from "./wordsync.mjs";
+import { TextTracker, estimateScene, toSrt } from "./readcheck.mjs";
 import { direct, chooseMood } from "./director.mjs";
+import { serve } from "./page-server.mjs";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 const exec = promisify(execFile);
@@ -165,14 +167,14 @@ export async function run(fmt) {
   // validate before the first TTS call, since a bad style name or a missing
   // photo is not worth finding out about five minutes into a render.
   for (const line of direct(cfg, { portrait: H > W })) console.log(`[dao dien] ${line}`);
-  assertScenes(cfg, { styles: Object.keys(styles), root: ROOT });
+  assertScenes(cfg, { styles: [...Object.keys(styles), "page"], root: ROOT });
   for (const d of Object.values(dirs)) await mkdir(d, { recursive: true });
 
   // A motif seen twice reads as a repeated picture, which is the one thing the
   // photo mapping is careful to avoid - so say so rather than shipping it quietly.
   const usedArt = new Map();
   for (const s of cfg.scenes) {
-    const a = s.photo ? null : pickArt(s);
+    const a = s.photo || s.style === "page" ? null : pickArt(s);
     if (!a) continue;
     if (usedArt.has(a)) console.log(`[warn] hinh ve "${a}" lap lai: ${usedArt.get(a)} va ${s.id}`);
     else usedArt.set(a, s.id);
@@ -189,6 +191,11 @@ export async function run(fmt) {
       const n = await durationSec(wav);
       clipDur = n + GAP_SEC;
       console.log(`${n.toFixed(2)}s`);
+      s.__subs = await subtitleCues(exec, wav, s.voice, n);
+      if (s.style !== "page") {
+        const w = estimateScene(s, clipDur);
+        if (w) console.log(`[doc kip] ${w}`);
+      }
       // list lines and chart bars land on the words that name them
       const items = (s.chart || []).length ? s.chart.map((c) => c.label) : (s.lines || []);
       if (items.length && s.style !== "logo") {
@@ -231,55 +238,85 @@ export async function run(fmt) {
     defaultViewport: { width: W, height: H },
     protocolTimeout: 300000,
   });
+  let gpu = null; // a second browser, with WebGL on the GPU, opened for the first "page" scene
   try {
     const page = await browser.newPage();
     for (const s of scenes) {
-      const render = styles[s.style];
-      if (!render) throw new Error(`unknown style: ${s.style}`);
-      const htmlPath = join(dirs.clips, `_${s.id}.html`);
-      await writeFile(htmlPath, render(s), "utf8");
-      await page.goto(fileUrl(htmlPath), { waitUntil: "load" });
-      await page.evaluate(() => document.fonts.ready);
-
-      if (STILLS) {
-        // Late enough that every reveal has settled - including the stat block,
-        // which only starts at 42% of the clip and then counts up for ~0.7s.
-        await page.evaluate((t) => window.__frame(t), fmt.stillAtMs);
-        // Keyed by scene id, not style: several scenes share a style and would
-        // otherwise overwrite each other, hiding the variants worth checking.
-        await page.screenshot({ path: join(dirs.stills, `${s.id}-${s.style}.png`), type: "png" });
-        console.log(`[still] ${s.id} ${s.style}`);
-        continue;
+      let pg = page, frame;
+      if (s.style === "page") {
+        gpu ??= await openGpu(name, W, H);
+        ({ pg, frame } = await openPageScene(gpu, s, W, H));
+      } else {
+        const render = styles[s.style];
+        if (!render) throw new Error(`unknown style: ${s.style}`);
+        const htmlPath = join(dirs.clips, `_${s.id}.html`);
+        await writeFile(htmlPath, render(s), "utf8");
+        await page.goto(fileUrl(htmlPath), { waitUntil: "load" });
+        await page.evaluate(() => document.fonts.ready);
+        frame = (ms) => page.evaluate((t) => window.__frame(t), ms);
       }
+      try {
+        if (STILLS) {
+          // Late enough that every reveal has settled - including the stat block,
+          // which only starts at 42% of the clip and then counts up for ~0.7s.
+          await frame(s.stillAtMs ?? fmt.stillAtMs);
+          // Keyed by scene id, not style: several scenes share a style and would
+          // otherwise overwrite each other, hiding the variants worth checking.
+          await pg.screenshot({ path: join(dirs.stills, `${s.id}-${s.style}.png`), type: "png" });
+          console.log(`[still] ${s.id} ${s.style}`);
+          continue;
+        }
 
-      const frames = Math.round(s.clipDur * FPS);
-      s.frames = frames;
-      const out = join(dirs.clips, `${s.id}.mp4`);
-      process.stdout.write(`[clip] ${s.id} (${s.style}, ${frames}f) ... `);
-      const ff = spawn("ffmpeg", [
-        "-y", "-hide_banner", "-loglevel", "error",
-        "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-r", String(FPS), out,
-      ]);
-      const done = new Promise((res, rej) => {
-        ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg ${c}`))));
-        ff.on("error", rej);
-      });
-      for (let i = 0; i < frames; i++) {
-        // preroll: the opening scene starts part-way into its own reveal, so frame 0
-        // - the thumbnail a muted autoplay shows - is a real picture, not an empty ground
-        await page.evaluate((t) => window.__frame(t), (i / FPS) * 1000 + (s.preroll || 0));
-        const buf = await page.screenshot({ type: "jpeg", quality: 92 });
-        if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+        const frames = Math.round(s.clipDur * FPS);
+        s.frames = frames;
+        const out = join(dirs.clips, `${s.id}.mp4`);
+        process.stdout.write(`[clip] ${s.id} (${s.style}, ${frames}f) ... `);
+        const ff = spawn("ffmpeg", [
+          "-y", "-hide_banner", "-loglevel", "error",
+          "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
+          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+          "-r", String(FPS), out,
+        ]);
+        const done = new Promise((res, rej) => {
+          ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg ${c}`))));
+          ff.on("error", rej);
+        });
+        // page scenes report their text boxes: check each block stays long enough to read
+        const tracker = s.style === "page" && (await pg.evaluate(() => typeof window.TEXTS === "function"))
+          ? new TextTracker(W, H) : null;
+        for (let i = 0; i < frames; i++) {
+          // preroll: the opening scene starts part-way into its own reveal, so frame 0
+          // - the thumbnail a muted autoplay shows - is a real picture, not an empty ground
+          const ms = (i / FPS) * 1000 + (s.preroll || 0);
+          await frame(ms);
+          if (tracker) tracker.add(ms / 1000, await pg.evaluate((t) => window.TEXTS(t), ms / 1000), 1 / FPS);
+          const buf = await pg.screenshot({ type: "jpeg", quality: 92 });
+          if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+        }
+        ff.stdin.end();
+        await done;
+        s.clip = out;
+        console.log("ok");
+        for (const p of tracker ? tracker.problems() : []) console.log(`[doc kip] ${s.id}: ${p}`);
+        if (s.style === "page") {
+          // window.EV: [{t, sfx, gain?, pan?, d?}] in page seconds; the clip starts at s.preroll
+          const ev = (await pg.evaluate(() => window.EV || []))
+            .map((e) => ({ ...e, t: e.t - (s.preroll || 0) / 1000 })).filter((e) => e.t >= 0 && e.t < s.clipDur);
+          if (ev.length) {
+            const evFile = join(dirs.clips, `${s.id}-ev.json`);
+            s.pageSfx = join(dirs.clips, `${s.id}-sfx.wav`);
+            await writeFile(evFile, JSON.stringify(ev), "utf8");
+            await exec("python", [join(ROOT, "tools", "page-sfx.py"), s.pageSfx, String(frames / FPS), evFile]);
+            console.log(`[am thanh] ${s.id}: ${ev.length} tieng tu trang (${[...new Set(ev.map((e) => e.sfx))].join(", ")})`);
+          }
+        }
+      } finally {
+        if (pg !== page) await pg.close();
       }
-      ff.stdin.end();
-      await done;
-      s.clip = out;
-      console.log("ok");
     }
   } finally {
     await browser.close();
+    if (gpu) { await gpu.browser.close(); gpu.server.close(); }
   }
 
   if (STILLS) {
@@ -288,7 +325,7 @@ export async function run(fmt) {
   }
 
   console.log(NO_TRANS ? "[video] noi canh (khong chuyen canh)" : "[video] noi canh co chuyen canh");
-  const { silent, withAudio, joins, cues, loud } = await assemble({
+  const { silent, withAudio, joins, cues, loud, starts } = await assemble({
     scenes, fps: FPS, gap: GAP_SEC, exec, root: ROOT, name,
     outDir: dirs.out, base: outBaseName(cfg, name), off: NO_TRANS,
     music: await musicPath(cfg), musicVol: Number(cfg.brand?.musicVolume ?? 0.16),
@@ -299,9 +336,70 @@ export async function run(fmt) {
   if (joins.length) console.log(`[video] ${joins.length} lan chuyen canh: ${joins.join(", ")}`);
   if (cues.length) console.log(`[am thanh] ${cues.length} tieng hieu ung: ${cues.join(", ")}`);
   console.log(`[am thanh] do to ${loud.before.toFixed(1)} -> ${loud.target} LUFS`);
+  // subtitles beside the video, timed to the narration on the final timeline
+  const srt = withAudio.replace(/\.mp4$/i, ".srt");
+  await writeFile(srt, toSrt(scenes.flatMap((s, i) => (s.__subs || []).map((c) => ({ ...c, t0: starts[i] + c.t0, t1: starts[i] + c.t1 })))), "utf8");
 
-  console.log(`\n=== Done ===\nWith audio : ${withAudio}\nSilent     : ${silent}`);
+  console.log(`\n=== Done ===\nWith audio : ${withAudio}\nSilent     : ${silent}\nSubtitles  : ${srt}`);
   console.log(`Total: ${(await durationSec(withAudio)).toFixed(2)}s (${scenes.length} scenes, ${W}x${H})`);
+}
+
+/**
+ * "page" scenes: a hand-written Canvas / WebGL / three.js page in pages/<name>/,
+ * on the lemo-opuscar contract (window.READY, window.render(tSeconds), optional
+ * window.TEXTS(t)). The pipeline hands it the scene through window.VSH before
+ * the page's own scripts run, so one page serves any narration length.
+ * WebGL runs on the GPU; VSH_ANGLE=swiftshader renders in software instead.
+ */
+async function openGpu(name, W, H) {
+  const angle = process.env.VSH_ANGLE;
+  const browser = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: "new",
+    userDataDir: join(tmpdir(), `vshmotion-gl-${name}-${process.pid}`),
+    args: ["--no-sandbox", "--hide-scrollbars", "--no-first-run", "--disable-extensions",
+      "--force-device-scale-factor=1", "--font-render-hinting=none", "--force-color-profile=srgb",
+      ...(angle ? [`--use-angle=${angle}`, "--enable-unsafe-swiftshader"] : ["--enable-gpu", "--ignore-gpu-blocklist"])],
+    defaultViewport: { width: W, height: H },
+    protocolTimeout: 300000,
+  });
+  const { server, port } = await serve(ROOT);
+  return { browser, server, port };
+}
+
+export function pageData(s, W, H) {
+  return {
+    id: s.id, dur: s.clipDur, w: W, h: H, portrait: H > W,
+    kicker: s.kicker || "", headline: s.headline || "", sub: s.sub || "",
+    lines: s.lines || [], chart: s.chart || [], stat: s.stat ?? null, value: s.value ?? null,
+    voice: s.voice || "",
+    // seconds into the scene at which each line / chart bar is spoken
+    cues: s.__cues ? s.__cues.map((c) => (c == null ? null : c / 1000)) : null,
+    params: s.params || {},
+    logo: "/assets/logo.png",
+    photo: s.photo ? `/assets/photos/${encodeURIComponent(s.photo)}` : null,
+  };
+}
+
+async function openPageScene(gpu, s, W, H) {
+  const pg = await gpu.browser.newPage();
+  let err = null;
+  pg.on("pageerror", (e) => { err ??= e; });
+  pg.on("console", (m) => { if (m.type() === "error") console.log(`\n[page ${s.id}] ${m.text().slice(0, 300)}`); });
+  await pg.evaluateOnNewDocument((v) => { window.VSH = v; }, pageData(s, W, H));
+  const url = `http://127.0.0.1:${gpu.port}/${s.page.replace(/\\/g, "/").replace(/\/+$/, "")}/index.html`;
+  await pg.goto(url, { waitUntil: "load" });
+  try {
+    await pg.waitForFunction(() => window.READY === true || window.__glLost, { timeout: 180000 });
+  } catch {
+    throw new Error(`canh ${s.id}: trang ${s.page} khong dat window.READY = true sau 180 giay${err ? ` (loi: ${err.message})` : ""}`);
+  }
+  if (err) throw new Error(`canh ${s.id}: loi trong trang ${s.page}: ${err.message}`);
+  const frame = async (ms) => {
+    await pg.evaluate((t) => window.render(t), ms / 1000);
+    if (err) throw new Error(`canh ${s.id}: loi trong trang ${s.page} o ${(ms / 1000).toFixed(2)}s: ${err.message}`);
+  };
+  return { pg, frame };
 }
 
 /** Entry point for a builder script. */

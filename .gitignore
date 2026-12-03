@@ -23,3 +23,6 @@ out-dir.txt
 
 # Cho nguoi dung tha anh moi; anh dung trong clip duoc chep sang assets/photos voi ten ro nghia
 anh/
+
+# Ghi chu hoc tu STYLE.md cua lemo-opuscar (CC BY-NC) - chi giu tren may, khong day len repo cong khai
+pages/style-notes/

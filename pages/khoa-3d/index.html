@@ -1,0 +1,180 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+html,body{margin:0;background:#071e33;overflow:hidden}
+canvas{display:block}
+#ui{position:absolute;inset:0;pointer-events:none}
+#kicker{position:absolute;left:96px;top:84px;font:700 24px BVP;letter-spacing:4px;text-transform:uppercase;
+  color:#071e33;background:#7ff0c8;padding:10px 22px;border-radius:6px;opacity:0}
+#headline{position:absolute;left:96px;top:140px;width:780px;font:800 60px/1.14 BVP;color:#fff;margin:0;opacity:0}
+#lines{position:absolute;left:96px;top:430px;width:680px}
+.ln{font:600 34px/1.3 BVP;color:#e6f7f1;padding:14px 0 14px 26px;border-left:5px solid #7ff0c8;margin-bottom:18px;
+  background:linear-gradient(90deg,rgba(127,240,200,.14),rgba(127,240,200,0));opacity:0}
+#logo{position:absolute;right:40px;bottom:32px;width:300px}
+</style></head><body>
+<div id="ui"><div id="kicker"></div><h1 id="headline"></h1><div id="lines"></div><img id="logo"></div>
+<script type="module">
+/**
+ * A 3D padlock (three.js): open at first, a ring of password characters gathers
+ * round it line by line, and on the last line the shackle drops shut with a
+ * green pulse. Metal lit by a room environment map, bloom on the glow.
+ * params: { tokens: ["Aa", "123", "#@!", "••••••••"] } - the characters that orbit
+ */
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { V, C, cue, loadFonts, loadImage } from "/pages/_shared/vsh.js";
+import { clamp, seg, eo, eio, back, TAU } from "/core/lib.js";
+
+const W = V.w, H = V.h;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(C.navy);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(4, 6, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7ff0c8, 2.0); rim.position.set(-5, 2, -4); scene.add(rim);
+
+// the lock, centred on the right half of the frame
+const lock = new THREE.Group(); lock.position.set(2.7, 0, 0); lock.scale.setScalar(0.85); scene.add(lock);
+const metal = new THREE.MeshStandardMaterial({ color: 0xcfd8de, metalness: 1, roughness: 0.22 });
+const brass = new THREE.MeshStandardMaterial({ color: 0x1fa57f, metalness: 0.75, roughness: 0.3 });
+const body = new THREE.Mesh(new RoundedBoxGeometry(2.4, 1.9, 0.9, 6, 0.22), brass);
+body.position.y = -0.55; lock.add(body);
+// keyhole: a disc and a slot, dark
+const hole = new THREE.MeshStandardMaterial({ color: 0x06121d, roughness: 0.8 });
+const k1 = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.08, 32), hole);
+k1.rotation.x = Math.PI / 2; k1.position.set(0, -0.35, 0.46); lock.add(k1);
+const k2 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.08), hole);
+k2.position.set(0, -0.62, 0.46); lock.add(k2);
+// shackle: a half torus on two legs; the right leg is long, so it can lift and swing
+const shackle = new THREE.Group(); lock.add(shackle);
+const R = 0.78, r = 0.16;
+const arc = new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 64, Math.PI), metal);
+arc.position.y = 1.05; shackle.add(arc);
+// the left leg (the hinge) is long and stays in the body; the right one is
+// short and reaches just below the top of the body when shut
+for (const [x, len] of [[-R, 1.45], [R, 0.95]]) {
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 32), metal);
+  leg.position.set(x, 1.05 - len / 2, 0); shackle.add(leg);
+}
+// the left leg is the hinge: the shackle pivots about it
+shackle.position.x = 0;
+
+// green pulse ring when it locks
+const pulse = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.03, 12, 128), new THREE.MeshBasicMaterial({ color: 0x7ff0c8, transparent: true, opacity: 0 }));
+pulse.position.set(2.7, -0.2, 0); scene.add(pulse);
+
+// orbiting password tokens: canvas-text sprites
+const tokens = V.params.tokens || ["Aa", "123", "#@!", "••••••"];
+function tokenSprite(text) {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "rgba(127,240,200,0.16)"; g.strokeStyle = "#7ff0c8"; g.lineWidth = 8;
+  g.beginPath(); g.roundRect(16, 40, 480, 176, 40); g.fill(); g.stroke();
+  g.fillStyle = "#e6fff7"; g.font = "800 110px BVP"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(text, 256, 132);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }));
+  sp.scale.set(1.1, 0.55, 1); scene.add(sp);
+  return sp;
+}
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.45, 0.45, 0.85));
+composer.addPass(new OutputPass());
+
+const $ = (id) => document.getElementById(id);
+$("kicker").textContent = V.kicker; $("headline").textContent = V.headline;
+if (!V.kicker) $("kicker").style.display = "none";
+const lineEls = V.lines.map((t) => { const d = document.createElement("div"); d.className = "ln"; d.textContent = t; $("lines").appendChild(d); return d; });
+
+// when things happen: tokens join with the lines; it locks after the last line
+const nL = Math.max(1, V.lines.length);
+const tokAt = tokens.map((_, i) => cue(Math.min(V.lines.length - 1, Math.floor(i * nL / tokens.length))) + 0.15 + (i % 2) * 0.35);
+const lockAt = (V.lines.length ? cue(V.lines.length - 1) : V.dur * 0.5) + 0.9;
+let sprites = [];
+
+window.render = (t) => {
+  const u = t / V.dur;
+  // camera drifts round and in
+  const a = 0.35 - 0.5 * eio(u);
+  const dist = 13 - 1.2 * eio(u);
+  cam.position.set(2.7 + Math.sin(a) * dist, 1.4 + 0.6 * Math.sin(u * Math.PI), Math.cos(a) * dist);
+  cam.lookAt(0.9, 0.15, 0);
+
+  // the lock floats, turns a little, settles once shut
+  const shut = eo(clamp((t - lockAt) / 0.28));
+  lock.rotation.y = -0.55 + 0.35 * Math.sin(t * 0.6) * (1 - shut * 0.7) + 0.25 * eio(u);
+  lock.position.y = 0.12 * Math.sin(t * 1.3) * (1 - shut * 0.6);
+  // open: lifted and swung out about the left leg; shut: dropped in
+  const open = 1 - shut;
+  shackle.position.y = 0.55 * open;
+  shackle.rotation.y = 0;
+  shackle.rotation.z = 0;
+  shackle.position.x = 0;
+  // swing about the left leg (x = -R): rotate around y, offset so the left leg stays put
+  const sw = -0.9 * open;
+  shackle.rotation.y = sw;
+  // rotating about y moves the left leg's foot (-R, 0) to (-R cos, R sin): shift it back
+  shackle.position.x = -R + R * Math.cos(sw);
+  shackle.position.z = -R * Math.sin(sw);
+  // the body flashes when it locks
+  brass.emissive.setHex(0x7ff0c8);
+  brass.emissiveIntensity = 0.35 * Math.max(0, 1 - Math.abs(t - lockAt - 0.15) / 0.45);
+  const pp = clamp((t - lockAt) / 1.1);
+  pulse.material.opacity = pp > 0 && pp < 1 ? 0.9 * (1 - pp) : 0;
+  pulse.scale.setScalar(1 + 1.4 * eo(pp));
+  pulse.lookAt(cam.position);
+
+  // tokens: fly in from far, then orbit; pulled in tight once it locks
+  sprites.forEach((sp, i) => {
+    const p = eo(clamp((t - tokAt[i]) / 0.7));
+    const ang = t * 0.7 + i * TAU / sprites.length;
+    const rad = (2.15 - 0.4 * shut) + (1 - p) * 5;
+    sp.position.set(2.9 + Math.cos(ang) * rad, 0.1 + (i - (sprites.length - 1) / 2) * 0.55 + Math.sin(ang * 2 + i) * 0.12, Math.sin(ang) * rad * 0.7);
+    sp.material.opacity = p * (1 - 0.35 * shut);
+  });
+
+  composer.render();
+
+  const ki = eo(seg(t, 0.1, 0.6)), hi = eo(seg(t, 0.3, 1.0));
+  $("kicker").style.opacity = ki; $("kicker").style.transform = `translateY(${(1 - ki) * 16}px)`;
+  $("headline").style.opacity = hi; $("headline").style.transform = `translateY(${(1 - hi) * 26}px)`;
+  lineEls.forEach((el, i) => {
+    const p = eo(seg(t, cue(i) - 0.1, cue(i) + 0.45));
+    el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -40}px)`;
+  });
+};
+window.TEXTS = () => {
+  const out = [];
+  const box = (id, el) => { const r = el.getBoundingClientRect(); if (+el.style.opacity > 0.9) out.push({ id, text: el.textContent, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }); };
+  box("headline", $("headline")); lineEls.forEach((el, i) => box("l" + i, el));
+  return out;
+};
+window.EV = [
+  ...tokAt.map((t, i) => ({ t, sfx: "whoosh", gain: 0.22, d: 0.3, pan: i % 2 ? 0.4 : -0.2 })),
+  { t: lockAt, sfx: "clack", gain: 0.8 },
+  { t: lockAt + 0.05, sfx: "thump", gain: 0.5 },
+  { t: lockAt + 0.25, sfx: "ding", gain: 0.45 },
+];
+window.DUR = V.dur;
+
+await loadFonts();
+sprites = tokens.map(tokenSprite);
+const logo = await loadImage(V.logo).catch(() => null);
+if (logo) $("logo").src = logo.src; else $("logo").remove();
+window.render(0);
+window.READY = true;
+</script></body></html>

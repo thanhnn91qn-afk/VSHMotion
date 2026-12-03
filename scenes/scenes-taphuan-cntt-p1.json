@@ -1,0 +1,207 @@
+{
+  "brand": {
+    "name": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+    "web": "vsh.org.vn",
+    "outName": "tap-huan-cntt-nv-moi-2026-phan-1",
+    "musicMood": "hopeful"
+  },
+  "scenes": [
+    {
+      "id": "a01",
+      "style": "kinetic",
+      "kicker": "Tập huấn nội bộ · 2026",
+      "headline": "Ngày đầu đi làm, phần mềm là đồng nghiệp đầu tiên",
+      "highlight": [
+        "đồng nghiệp đầu tiên"
+      ],
+      "sub": "Ứng dụng phần mềm và kiến thức công nghệ thông tin, chuyển đổi số cho viên chức, người lao động mới",
+      "voice": "Chào mừng anh chị đến với Bệnh viện Việt Nam Thụy Điển Uông Bí. Từ hôm nay, người đồng nghiệp đầu tiên anh chị gặp mỗi sáng, có thể không phải là một con người, mà là một phần mềm.",
+      "art": "network"
+    },
+    {
+      "id": "a02",
+      "kicker": "Khóa học gồm năm bài",
+      "headline": "Đi đúng thứ tự anh chị sẽ gặp khi bắt đầu làm việc",
+      "lines": [
+        "1 · Chuyển đổi số và các phần mềm hằng ngày",
+        "2 · Nội quy máy tính, mạng nội bộ",
+        "3 · Bảo mật thông tin, phòng lừa đảo, mã độc",
+        "4 · Tài khoản, mật khẩu, chữ ký số"
+      ],
+      "voice": "Khóa học gồm năm bài. Bài một, chuyển đổi số và các phần mềm dùng hằng ngày. Bài hai, nội quy máy tính và mạng nội bộ. Bài ba, bảo mật thông tin, phòng tránh lừa đảo và mã độc. Bài bốn, tài khoản, mật khẩu và chữ ký số.",
+      "art": "shield"
+    },
+    {
+      "id": "a03",
+      "style": "plain",
+      "kicker": "Bài 5 và phần kết",
+      "headline": "Một ca làm việc trên phần mềm, rồi kiểm tra và ký cam kết",
+      "sub": "Thao tác FPT.eHospital theo từng vị trí · Bài kiểm tra cuối khóa · Bản cam kết bảo mật thông tin",
+      "voice": "Bài năm, chúng ta đi qua một ca làm việc thực tế trên phần mềm. Cuối khóa có bài kiểm tra ngắn, và anh chị ký Bản cam kết bảo mật thông tin.",
+      "art": "doc"
+    },
+    {
+      "id": "a04",
+      "style": "kinetic",
+      "kicker": "Bài 1 / 5",
+      "headline": "Chuyển đổi số và các phần mềm dùng hằng ngày",
+      "highlight": [
+        "Chuyển đổi số"
+      ],
+      "voice": "Bài một. Chuyển đổi số, và những phần mềm chúng ta làm việc cùng mỗi ngày. Vì sao một thao tác nhỏ cũng quan trọng?",
+      "art": "icon:health-data-sync"
+    },
+    {
+      "id": "a05",
+      "style": "stat",
+      "kicker": "Số hóa",
+      "headline": "Gần 100.000 hồ sơ khám sức khỏe viết tay đã được số hóa",
+      "value": 100000,
+      "sub": "Quét và nhận dạng chữ: tra cứu trong vài giây thay vì lục kho giấy.",
+      "voice": "Bước thứ nhất là số hóa. Gần một trăm nghìn hồ sơ khám sức khỏe viết tay đã được quét và nhận dạng chữ. Giờ đây, tìm một hồ sơ chỉ mất vài giây, thay vì lục cả kho giấy."
+    },
+    {
+      "id": "a06",
+      "kicker": "Tin học hóa rồi chuyển đổi số",
+      "headline": "Cả ba mức độ đang diễn ra thật tại Bệnh viện",
+      "lines": [
+        "Kê đơn, chỉ định, lĩnh thuốc trên FPT.eHospital",
+        "Người bệnh tự đăng ký tại Kiosk",
+        "Kết quả xét nghiệm tự về phòng khám",
+        "Phần mềm tự cảnh báo đơn sai điều kiện BHYT"
+      ],
+      "voice": "Bước thứ hai là tin học hóa: kê đơn, chỉ định và lĩnh thuốc đều làm trên phần mềm ép pê tê i hót pi tồ. Bước thứ ba là chuyển đổi số: người bệnh tự đăng ký tại Kiosk, kết quả xét nghiệm tự chuyển về phòng khám, và phần mềm tự cảnh báo khi đơn thuốc chưa đúng điều kiện bảo hiểm y tế.",
+      "art": "hospital"
+    },
+    {
+      "id": "a07",
+      "style": "shot",
+      "kicker": "Các hệ thống đang vận hành",
+      "headline": "FPT.eHospital là trung tâm, mọi hệ thống nối về đó",
+      "photo": "th-cac-he-thong.png",
+      "voice": "Đây là bức tranh toàn cảnh. Ở giữa là phần mềm quản lý bệnh viện. Xung quanh là xét nghiệm, chẩn đoán hình ảnh, chữ ký số, bệnh án điện tử, và các cổng liên thông ra ngoài như bảo hiểm xã hội, đơn thuốc quốc gia, ứng dụng vê nê ai đi.",
+      "layout": "full"
+    },
+    {
+      "id": "a08",
+      "kicker": "Theo chân ông A · 65 tuổi, ho kéo dài",
+      "headline": "Mỗi khâu một thao tác, mỗi thao tác một hậu quả nếu sai",
+      "lines": [
+        "Tiếp đón: sai năm sinh, số thẻ → cả đợt khám bị xuất toán",
+        "Phòng khám: mã ICD không khớp → thuốc, dịch vụ bị chặn",
+        "Xét nghiệm: dán nhầm mã vạch → kết quả về nhầm người"
+      ],
+      "voice": "Hãy theo chân ông A, sáu mươi lăm tuổi, có thẻ bảo hiểm y tế, đến khám vì ho kéo dài. Ở quầy tiếp đón, chỉ cần sai năm sinh hay số thẻ, cả đợt khám có thể bị xuất toán. Ở phòng khám, mã i xê đê không khớp thì thuốc và dịch vụ bị chặn. Ở phòng xét nghiệm, dán nhầm mã vạch thì kết quả về nhầm người.",
+      "art": "clock"
+    },
+    {
+      "id": "a09",
+      "kicker": "Ông A · đoạn cuối hành trình",
+      "headline": "Đến lúc thanh toán, mọi sai sót trước đó đều lộ ra",
+      "lines": [
+        "Kê sai điều kiện → đơn thuốc không lưu được",
+        "Thiếu chữ ký số → hồ sơ không gửi giám định được",
+        "Phần mềm tự gửi dữ liệu sang BHXH, đơn thuốc quốc gia, VNeID"
+      ],
+      "voice": "Bác sĩ kê đơn sai điều kiện thì đơn không lưu được. Thiếu chữ ký số thì hồ sơ không gửi đi giám định được. Còn khâu cuối cùng do phần mềm tự làm: gửi dữ liệu sang bảo hiểm xã hội, đơn thuốc quốc gia và vê nê ai đi.",
+      "art": "pill"
+    },
+    {
+      "id": "a10",
+      "style": "kinetic",
+      "kicker": "Điều cần nhớ",
+      "headline": "Không có khâu nào là nhập tạm rồi sửa sau",
+      "highlight": [
+        "nhập tạm rồi sửa sau"
+      ],
+      "voice": "Vì vậy, xin anh chị nhớ: không có khâu nào là nhập tạm rồi sửa sau. Một chỗ sai ở quầy tiếp đón sẽ đi theo người bệnh đến tận lúc thanh toán.",
+      "art": "icon:alert-triangle"
+    },
+    {
+      "id": "a11",
+      "kicker": "Hành trình người bệnh ngoại trú",
+      "headline": "Sáu bước, tất cả đều nằm trên phần mềm",
+      "lines": [
+        "Tiếp đón → Khám bệnh → Cận lâm sàng",
+        "Kết luận, kê đơn, ký số",
+        "Thanh toán, cấp thuốc",
+        "Liên thông giám định BHYT, đơn thuốc quốc gia"
+      ],
+      "voice": "Với người bệnh ngoại trú, hành trình có sáu bước: tiếp đón, khám bệnh, cận lâm sàng, kết luận và ký số, thanh toán và cấp thuốc, rồi liên thông dữ liệu sang cổng giám định bảo hiểm y tế.",
+      "art": "stetho"
+    },
+    {
+      "id": "a12",
+      "kicker": "Hành trình người bệnh nội trú",
+      "headline": "Từ lúc nhập viện đến khi bệnh án vào kho lưu trữ",
+      "lines": [
+        "Nhập viện: tạo bệnh án, xếp giường",
+        "Điều trị: y lệnh, chăm sóc, thủ thuật",
+        "Ra viện: tổng kết, giấy ra viện, ký số",
+        "Thanh toán, rồi chuyển bệnh án về lưu trữ"
+      ],
+      "voice": "Với người bệnh nội trú, chúng ta tạo bệnh án và xếp giường, ra y lệnh và chăm sóc hằng ngày, làm thủ thuật, tổng kết bệnh án khi ra viện, thanh toán, và cuối cùng chuyển bệnh án về Phòng Kế hoạch tổng hợp để lưu trữ.",
+      "art": "care"
+    },
+    {
+      "id": "a13",
+      "kicker": "Ở vị trí của mình",
+      "headline": "Ai dùng phần mềm vào việc gì?",
+      "lines": [
+        "Bác sĩ: khám, chỉ định, kê đơn, bệnh án, ký số",
+        "Điều dưỡng: y lệnh, phiếu chăm sóc, lĩnh thuốc",
+        "Kỹ thuật viên: mã vạch, trả kết quả",
+        "Tiếp đón, thu ngân, dược, hành chính"
+      ],
+      "voice": "Ở mỗi vị trí, phần mềm có một vai trò. Bác sĩ khám, chỉ định, kê đơn và ký số. Điều dưỡng thực hiện y lệnh, ghi phiếu chăm sóc, lĩnh thuốc. Kỹ thuật viên in mã vạch và trả kết quả. Tiếp đón, thu ngân, dược và hành chính đều làm việc trên cùng một hệ thống.",
+      "art": "place"
+    },
+    {
+      "id": "a14",
+      "style": "shot",
+      "kicker": "Dịch vụ số cho người bệnh",
+      "headline": "Hướng dẫn người cao tuổi dùng Kiosk",
+      "photo": "th-kiosk-man-hinh.png",
+      "voice": "Người bệnh lần đầu đến khám thì bấm Lấy số thứ tự để vào quầy. Người đã từng khám chỉ cần chọn Đăng ký khám bệnh, đặt căn cước công dân lên đầu đọc, phần mềm tự tạo phiếu, và họ lên thẳng phòng khám mà không phải xếp hàng.",
+      "layout": "full"
+    },
+    {
+      "id": "a15",
+      "kicker": "Chúng ta cần biết để hướng dẫn",
+      "headline": "Những dịch vụ số người bệnh đang dùng",
+      "lines": [
+        "Đặt lịch: dangkykham.vshservices.com",
+        "Xem kết quả: ketqua.vshservices.com",
+        "VNeID: giấy khám sức khỏe, giấy chứng sinh",
+        "Đơn thuốc điện tử: mua thuốc bằng mã đơn"
+      ],
+      "voice": "Người bệnh còn có thể đặt lịch và xem kết quả trực tuyến trên trang của Bệnh viện. Giấy khám sức khỏe, giấy chứng sinh được gửi thẳng lên ứng dụng vê nê ai đi. Và đơn thuốc điện tử cho phép mua thuốc chỉ bằng một mã đơn.",
+      "art": "calendar"
+    },
+    {
+      "id": "a16",
+      "kicker": "Thời gian tới",
+      "headline": "Những thay đổi anh chị sẽ thấy",
+      "lines": [
+        "Ký số thay cho ký tay",
+        "Phần mềm chặn sai sót ngay khi lưu",
+        "Trí tuệ nhân tạo chạy trên máy chủ nội bộ",
+        "Email lừa đảo giả lập để kiểm tra thực tế"
+      ],
+      "voice": "Trong thời gian tới, ngày càng nhiều biểu mẫu được ký số thay cho ký tay. Phần mềm kiểm tra chặt hơn, chặn sai sót ngay khi lưu. Bệnh viện thử nghiệm trí tuệ nhân tạo trên máy chủ nội bộ, dữ liệu không đi ra ngoài. Và sẽ có cả những thư điện tử lừa đảo giả lập, để kiểm tra xem chúng ta có cảnh giác không.",
+      "art": "icon:integrated-data-and-research"
+    },
+    {
+      "id": "a17",
+      "style": "kinetic",
+      "kicker": "Thông điệp bài 1",
+      "headline": "Mỗi chúng ta đều là người tạo ra dữ liệu",
+      "highlight": [
+        "tạo ra dữ liệu"
+      ],
+      "sub": "Dữ liệu ấy cần đúng, đủ, kịp thời và được bảo mật.",
+      "voice": "Thông điệp của bài một: mỗi chúng ta đều là người tạo ra dữ liệu. Dữ liệu ấy cần đúng, đủ, kịp thời, và được bảo mật.",
+      "art": "icon:database"
+    }
+  ]
+}

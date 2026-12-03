@@ -12,9 +12,9 @@ import { direct } from "../director.mjs";
 import { checkScenes } from "../scene-check.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Both builders register the same 13 style names.
+// The style names the builders register (versus: 16:9 only).
 const STYLES = ["cinematic", "shot", "kinetic", "chart", "stat", "lines", "glass",
-  "caption", "split", "wipe", "card", "logo", "plain"];
+  "caption", "split", "wipe", "card", "logo", "plain", "versus", "page"];
 
 let bad = 0;
 for (const f of readdirSync(join(ROOT, "scenes")).filter((n) => n.endsWith(".json")).sort()) {

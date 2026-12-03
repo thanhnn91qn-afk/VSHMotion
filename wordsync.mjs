@@ -135,3 +135,39 @@ export async function phraseCues(exec, wav, voice, items, dur, lead = 0.12) {
   for (let i = 1; i < cues.length; i++) if (cues[i] < cues[i - 1] + 250) cues[i] = cues[i - 1] + 250;
   return cues;
 }
+
+/**
+ * Subtitle cues for one scene: [{t0, t1, text}] in seconds from the scene start.
+ * The narration is cut at sentence ends, and at a comma once a line passes
+ * `maxChars`, so no cue runs past two lines; each cue starts on its first word
+ * as found by the same silence analysis the line cues use.
+ */
+export async function subtitleCues(exec, wav, voice, dur, maxChars = 84) {
+  const raws = String(voice).split(/\s+/).filter(Boolean);
+  const toks = [];
+  let phrase = 0;
+  for (const raw of raws) {
+    const w = norm(raw);
+    toks.push({ w: w || raw, raw, phrase });
+    if (PUNCT.test(raw)) phrase++;
+  }
+  if (!toks.length) return [];
+  const stretches = await speechStretches(exec, wav, dur);
+  const times = stretches.length ? tokenTimes(toks, stretches) : toks.map((_, k) => (k / toks.length) * dur);
+  const speechEnd = stretches.length ? stretches[stretches.length - 1][1] : dur;
+
+  const chunks = [];
+  let cur = [];
+  const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
+  toks.forEach((t, k) => {
+    cur.push(k);
+    const len = cur.map((i) => toks[i].raw).join(" ").length;
+    if (/[.!?…]$/.test(t.raw) || (/[,;:]$/.test(t.raw) && len > maxChars * 0.55) || len > maxChars) flush();
+  });
+  flush();
+  return chunks.map((idx, c) => ({
+    t0: times[idx[0]],
+    t1: c + 1 < chunks.length ? times[chunks[c + 1][0]] : Math.min(dur, speechEnd + 0.4),
+    text: idx.map((i) => toks[i].raw).join(" "),
+  }));
+}

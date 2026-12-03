@@ -1,0 +1,139 @@
+{
+  "brand": {
+    "name": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+    "web": "vsh.org.vn",
+    "outName": "clip-TEST-moi-nhat-9x16"
+  },
+  "scenes": [
+    {
+      "id": "e01",
+      "kicker": "Ngày hội Đổi mới sáng tạo quốc gia 2026",
+      "headline": "Đổi mới sáng tạo góp phần tạo động lực phát triển y tế",
+      "sub": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+      "photo": "ndmst-2026-poster.png",
+      "voice": "Bệnh viện Việt Nam Thụy Điển Uông Bí: Đổi mới sáng tạo góp phần tạo động lực phát triển y tế."
+    },
+    {
+      "id": "e02",
+      "style": "caption",
+      "kicker": "Đổi mới từ việc gần gũi",
+      "headline": "Không nhất thiết bắt đầu từ công nghệ lớn",
+      "highlight": [
+        "công nghệ lớn"
+      ],
+      "sub": "Nhân viên y tế làm việc hiệu quả hơn, người bệnh giảm thời gian chờ đợi.",
+      "photo": "quay-tiep-don.jpg",
+      "zoom": "in",
+      "wordMs": 260,
+      "voice": "Đổi mới sáng tạo trong bệnh viện không nhất thiết bắt đầu từ những công nghệ lớn. Đó có thể là một quy trình được cải tiến, một thủ tục được rút gọn, một thao tác được số hóa."
+    },
+    {
+      "id": "e03",
+      "kicker": "Nghị định 268/2025/NĐ-CP",
+      "headline": "Ngày 01/10 hằng năm là Ngày hội Đổi mới sáng tạo quốc gia",
+      "lines": [
+        "Năm 2026: từ 25/9 đến 05/10",
+        "Lan tỏa tinh thần đổi mới sáng tạo",
+        "Khuyến khích chủ động ứng dụng công nghệ"
+      ],
+      "voice": "Theo Nghị định của Chính phủ, ngày một tháng Mười hằng năm là Ngày hội Đổi mới sáng tạo quốc gia. Năm nay, các hoạt động hưởng ứng diễn ra từ hai mươi lăm tháng Chín đến năm tháng Mười."
+    },
+    {
+      "id": "e04",
+      "kicker": "Quan điểm của bệnh viện",
+      "headline": "Đổi mới sáng tạo bắt đầu từ thực tiễn",
+      "highlight": [
+        "thực tiễn"
+      ],
+      "sub": "Hướng đến nâng cao chất lượng khám bệnh, chữa bệnh, phục vụ người bệnh.",
+      "wordMs": 280,
+      "voice": "Bệnh viện xác định đổi mới sáng tạo phải bắt đầu từ thực tiễn, từ những vấn đề cần giải quyết, hướng đến nâng cao chất lượng khám bệnh, chữa bệnh, phục vụ người bệnh."
+    },
+    {
+      "id": "e05",
+      "kicker": "45 năm xây dựng và phát triển",
+      "headline": "Học hỏi, làm chủ kỹ thuật mới, không ngừng cải tiến",
+      "sub": "Thành lập ngày 17/3/1981 với sự giúp đỡ của Chính phủ và nhân dân Thụy Điển.",
+      "stat": "45",
+      "statLabel": "năm (1981 - 2026)",
+      "photo": "history-1981.jpg",
+      "zoom": "in",
+      "voice": "Bốn mươi lăm năm qua, tinh thần học hỏi, làm chủ kỹ thuật mới và không ngừng cải tiến đã trở thành một phần hành trình phát triển của bệnh viện."
+    },
+    {
+      "id": "e06",
+      "kicker": "Chuyển đổi số",
+      "headline": "Bệnh án điện tử từ 01/4/2025",
+      "sub": "Cùng đơn thuốc điện tử.",
+      "photo": "benh-an-dien-tu-poster.jpg",
+      "voice": "Những năm gần đây, chuyển đổi số được đẩy mạnh, với bệnh án điện tử từ tháng Tư năm hai nghìn không trăm hai mươi lăm, và đơn thuốc điện tử."
+    },
+    {
+      "id": "e07",
+      "kicker": "Trí tuệ nhân tạo",
+      "headline": "Ứng dụng AI trong một số hoạt động chuyên môn",
+      "photo": "screenshot-danhsach.jpg",
+      "voice": "Các giải pháp công nghệ và trí tuệ nhân tạo được ứng dụng trong một số hoạt động chuyên môn."
+    },
+    {
+      "id": "e08",
+      "style": "split",
+      "focus": "76% 50%",
+      "kicker": "Từ khu vực tiếp đón",
+      "headline": "Robot dẫn đường ứng dụng AI",
+      "photo": "robot-dan-duong.jpg",
+      "zoom": "in",
+      "voice": "Từ khu vực tiếp đón, nhiều tiện ích số được đưa vào phục vụ người bệnh: robot dẫn đường ứng dụng trí tuệ nhân tạo,"
+    },
+    {
+      "id": "e09",
+      "focus": "78% 45%",
+      "kicker": "Tiện ích số",
+      "headline": "Kiosk đăng ký khám, kiosk tra cứu thông tin",
+      "photo": "kiosk-tiep-don.jpg",
+      "voice": "kiosk đăng ký khám, kiosk tra cứu thông tin,"
+    },
+    {
+      "id": "e10",
+      "kicker": "Không dùng tiền mặt",
+      "headline": "Thanh toán bằng mã QR",
+      "sub": "Giảm thao tác, giảm thời gian chờ, chủ động và thuận tiện cho người bệnh.",
+      "photo": "thanh-toan-qr-dien-thoai.jpg",
+      "voice": "và thanh toán không dùng tiền mặt bằng cách quét mã. Những giải pháp này giúp giảm thao tác, giảm thời gian chờ, tăng tính chủ động và thuận tiện cho người bệnh."
+    },
+    {
+      "id": "e11",
+      "kicker": "Giá trị thật",
+      "headline": "Công nghệ có ý nghĩa khi tạo giá trị thiết thực cho người bệnh",
+      "sub": "Đổi mới còn là cải tiến từng quy trình, từng cách làm hằng ngày.",
+      "voice": "Với bệnh viện, công nghệ chỉ thực sự có ý nghĩa khi tạo ra giá trị thiết thực cho người bệnh."
+    },
+    {
+      "id": "e12",
+      "kicker": "Lời kêu gọi",
+      "headline": "Mỗi khoa, phòng cùng đổi mới",
+      "lines": [
+        "Chủ động phát hiện vấn đề, đề xuất sáng kiến",
+        "Mạnh dạn ứng dụng công nghệ số",
+        "Chia sẻ cách làm hiệu quả để nhân rộng"
+      ],
+      "voice": "Bệnh viện kêu gọi các khoa, phòng chủ động phát hiện vấn đề, đề xuất sáng kiến, mạnh dạn ứng dụng công nghệ số, và chia sẻ cách làm hiệu quả để cùng nhân rộng."
+    },
+    {
+      "id": "e13",
+      "kicker": "Vì người bệnh",
+      "headline": "Mỗi sáng kiến, dù nhỏ, đều đáng giá",
+      "sub": "Góp phần để người bệnh được chăm sóc tốt hơn.",
+      "photo": "bac-si-tu-van.jpg",
+      "zoom": "out",
+      "voice": "Mỗi sáng kiến, dù nhỏ, đều góp phần để người bệnh được chăm sóc tốt hơn."
+    },
+    {
+      "id": "e14",
+      "kicker": "Vsh.org.vn",
+      "headline": "Tất cả vì sự hài lòng của người bệnh",
+      "sub": "Đổi mới sáng tạo - Động lực phát triển của toàn xã hội",
+      "voice": "Vì mục tiêu xuyên suốt bốn mươi lăm năm: Tất cả vì sự hài lòng của người bệnh."
+    }
+  ]
+}

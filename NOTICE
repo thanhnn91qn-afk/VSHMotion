@@ -29,6 +29,21 @@ motionmaxxing - https://github.com/Tejashmakwana/motionmaxxing
   cho canh poster va canh logo ket them sau khi look.py do ra cac doan hinh
   dung yen.
 
+lemo-opuscar - https://github.com/lemomo-ai/lemo-opuscar
+  Ma nguon: MIT License, Copyright (c) 2026 Lemomo (LemoLab) - xem
+  core/LICENSE-lemo-opuscar.txt.
+  core/ (lib.js, post/crt.js, three/post.js, render/srt.py, render/sheet.py,
+  audio/sfx.py, audio/pluck.py, audio/sampler.py, tts/asr_check.py) lay nguyen
+  ban. page-server.mjs chuyen the tu core/render/serve.mjs; quy tac thoi gian
+  doc trong readcheck.mjs lay tu core/render/readcheck.mjs; hop dong trang
+  (READY, render(t), TEXTS, EV) theo cua lemo-opuscar.
+  Cac file .md cua lemo-opuscar (STYLE.md, DIRECTOR.md, TECHNIQUE.md...) theo
+  giay phep CC BY-NC 4.0 - KHONG chep vao repo nay; pages/CATALOG.md chi lap
+  danh muc ten style va tro toi ban sao tham khao.
+
+three.js - https://threejs.org
+  Giay phep: MIT. Dung nguyen ban qua npm (node_modules/three, r170).
+
 Tieng hieu ung trong assets/sfx/ - lay tu bo media-use cua HyperFrames
   Nguon goc: Pixabay (https://pixabay.com/sound-effects/)
   Giay phep: Pixabay Content License - dung thuong mai va phi thuong mai, duoc

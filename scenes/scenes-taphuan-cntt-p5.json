@@ -1,0 +1,201 @@
+{
+  "brand": {
+    "name": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+    "web": "vsh.org.vn",
+    "outName": "tap-huan-cntt-nv-moi-2026-phan-5",
+    "musicMood": "hopeful"
+  },
+  "scenes": [
+    {
+      "id": "e01",
+      "style": "kinetic",
+      "kicker": "Bài 5 / 5",
+      "headline": "Một ca làm việc trên FPT.eHospital",
+      "highlight": [
+        "Một ca làm việc"
+      ],
+      "voice": "Bài năm. Chúng ta cùng đi qua một ca làm việc thực tế trên phần mềm ép pê tê i hót pi tồ, theo từng vị trí việc làm.",
+      "art": "icon:hospital-symbol"
+    },
+    {
+      "id": "e02",
+      "kicker": "Năm vị trí, một phần dùng chung",
+      "headline": "Bài này đi qua công việc của ai?",
+      "lines": [
+        "Tiếp đón, thu ngân",
+        "Bác sĩ phòng khám, bác sĩ điều trị",
+        "Điều dưỡng, hộ sinh",
+        "Kỹ thuật viên xét nghiệm, chẩn đoán hình ảnh"
+      ],
+      "voice": "Bài này đi qua công việc của tiếp đón và thu ngân, bác sĩ phòng khám, bác sĩ điều trị, điều dưỡng hộ sinh, và kỹ thuật viên. Cuối cùng là phần dùng chung: cách xử lý khi phần mềm báo chặn.",
+      "art": "icon:people"
+    },
+    {
+      "id": "e03",
+      "kicker": "Phím tắt và mẹo nhập nhanh",
+      "headline": "Vài phím tiết kiệm cả giờ mỗi ca",
+      "lines": [
+        "Ctrl+N thêm mới · Ctrl+S lưu · Ctrl+W hủy",
+        "Ctrl+R làm mới · F3 lọc · Ctrl+P in",
+        "Gõ 200587 thành ngày 20/05/1987",
+        "Ô vàng nhạt là ô bắt buộc nhập"
+      ],
+      "voice": "Vài phím tắt đáng nhớ. Con trôn N để thêm mới, con trôn S để lưu, con trôn W để hủy, con trôn R để làm mới danh sách, và con trôn P để in. Gõ liền sáu chữ số, phần mềm tự hiểu thành ngày tháng năm. Và ô màu vàng nhạt là ô bắt buộc phải nhập.",
+      "art": "icon:ui-menu-grid"
+    },
+    {
+      "id": "e04",
+      "style": "shot",
+      "kicker": "Tiếp đón",
+      "headline": "Tiếp đón một người bệnh có thẻ BHYT",
+      "photo": "th-ehos-tiep-don.png",
+      "voice": "Ở quầy tiếp đón, bấm Thêm, quét căn cước hoặc vê nê ai đi. Người bệnh cũ thì tìm theo mã y tế, để không tạo trùng hồ sơ. Chọn đối tượng bảo hiểm, nhập số thẻ, đối chiếu với cổng giám định, chọn phòng khám đang ít người chờ, rồi bấm Lưu và In.",
+      "layout": "full"
+    },
+    {
+      "id": "e05",
+      "style": "kinetic",
+      "kicker": "Khi phần mềm cảnh báo lúc tiếp nhận",
+      "headline": "Đọc kỹ, giải thích cho người bệnh, không tìm cách lách",
+      "highlight": [
+        "không tìm cách lách"
+      ],
+      "voice": "Khi phần mềm cảnh báo, ví dụ thẻ đã khám trong ngày, người bệnh còn thuốc, chưa đến ngày hẹn, hay thẻ đã hết hạn, hãy đọc kỹ, giải thích cho người bệnh, và không tìm cách lách.",
+      "art": "icon:info"
+    },
+    {
+      "id": "e06",
+      "style": "shot",
+      "kicker": "Thu ngân",
+      "headline": "Thu tiền và xác nhận BHYT",
+      "photo": "th-ehos-thu-ngan.png",
+      "voice": "Thu ngân vào mục Viện phí để thu tiền ngoại trú hoặc nội trú. Cần hủy hóa đơn trong ngày thì ghi rõ lý do. Xác nhận bảo hiểm thì bấm Lấy dữ liệu, xác nhận, rồi in bảng kê.",
+      "layout": "full"
+    },
+    {
+      "id": "e07",
+      "style": "shot",
+      "kicker": "Bác sĩ phòng khám",
+      "headline": "Khám, chẩn đoán kèm mã ICD, kê toa",
+      "photo": "th-ehos-kham-benh.png",
+      "voice": "Bác sĩ phòng khám vào Khám bệnh, gọi người bệnh theo danh sách chờ. Nhập chẩn đoán kèm mã i xê đê, bắt buộc, cùng các chỉ số sinh hiệu. Chọn cách giải quyết: cấp toa cho về, nhập viện hay chuyển tuyến. Đơn hay dùng thì lưu thành toa mẫu.",
+      "layout": "full"
+    },
+    {
+      "id": "e08",
+      "style": "shot",
+      "kicker": "Chỉ định cận lâm sàng",
+      "headline": "Tích chọn dịch vụ, kết quả tự trả về",
+      "photo": "th-ehos-chi-dinh-cls.png",
+      "voice": "Để chỉ định cận lâm sàng, vào Nghiệp vụ, chọn Chỉ định. Tích chọn dịch vụ trên cây dịch vụ rồi bấm Lưu. Kết quả sẽ tự hiện ở các thẻ xét nghiệm và chẩn đoán hình ảnh.",
+      "layout": "full"
+    },
+    {
+      "id": "e09",
+      "style": "shot",
+      "kicker": "Bác sĩ điều trị",
+      "headline": "Tờ điều trị và y lệnh hằng ngày",
+      "photo": "th-ehos-to-dieu-tri.png",
+      "voice": "Bác sĩ điều trị vào Phiếu điều trị, hoặc nhấn phím ép bảy. Ở thẻ thuốc, xem được số tồn kho để đổi thuốc khi cần. Với phẫu thuật thủ thuật, nhớ chọn đúng ê kíp, vì đây là căn cứ tính phụ cấp.",
+      "layout": "full"
+    },
+    {
+      "id": "e10",
+      "style": "shot",
+      "kicker": "Điều dưỡng",
+      "headline": "Phiếu chăm sóc, xếp giường đúng giờ thực tế",
+      "photo": "th-ehos-cham-soc.png",
+      "voice": "Điều dưỡng xếp giường đúng giờ thực tế, vì đây là căn cứ tính tiền giường. Xác nhận thực hiện y lệnh ngay sau khi làm. Vào Lâm sàng, Phiếu chăm sóc, bấm Thêm và nhập sinh hiệu, dịch truyền.",
+      "layout": "full"
+    },
+    {
+      "id": "e11",
+      "style": "shot",
+      "kicker": "Lĩnh thuốc",
+      "headline": "Không thấy thuốc? Thường là chọn sai loại phiếu",
+      "photo": "th-ehos-linh-thuoc.png",
+      "voice": "Lĩnh thuốc thì vào Phiếu lĩnh dược, bấm Tổng hợp y lệnh. Có sáu loại phiếu, từ thuốc thường, thuốc gây nghiện, hướng tâm thần, đến hóa chất và vật tư. Không thấy thuốc, thường là do chọn sai loại phiếu. Thuốc còn thừa thì hoàn trả trước khi người bệnh ra viện.",
+      "layout": "full"
+    },
+    {
+      "id": "e12",
+      "style": "shot",
+      "kicker": "Sau khi ra viện",
+      "headline": "Chuyển bệnh án về lưu trữ",
+      "photo": "th-ehos-luu-tru.png",
+      "voice": "Sau khi ra viện, vào Quản lý bệnh án, chọn danh mục bệnh án thu thập của khoa. Bấm Lọc, tích chọn bệnh án rồi bấm Chuyển. Chỉ chuyển được những bệnh án đã đóng và đã hoàn tất viện phí.",
+      "layout": "full"
+    },
+    {
+      "id": "e13",
+      "style": "shot",
+      "kicker": "Kỹ thuật viên xét nghiệm",
+      "headline": "Đối chiếu người bệnh trước khi dán mã vạch",
+      "photo": "th-ehos-xet-nghiem.png",
+      "voice": "Kỹ thuật viên xét nghiệm cấp mã và đối chiếu người bệnh trước khi dán mã vạch. Vào danh sách bệnh nhân xét nghiệm, kiểm tra kết quả máy trả về, bấm Lưu, Duyệt, rồi In.",
+      "layout": "full"
+    },
+    {
+      "id": "e14",
+      "style": "shot",
+      "kicker": "Kỹ thuật viên chẩn đoán hình ảnh",
+      "headline": "Chọn mẫu, nhập mô tả và kết luận",
+      "photo": "th-ehos-cdha.png",
+      "voice": "Kỹ thuật viên chẩn đoán hình ảnh tìm phiếu chỉ định, chọn mẫu kết quả phù hợp, nhập mô tả và kết luận, rồi bấm Lưu và In.",
+      "layout": "full"
+    },
+    {
+      "id": "e15",
+      "style": "stat",
+      "kicker": "Khi phần mềm chặn không cho lưu",
+      "headline": "Điều kiện ra viện được kiểm tra tự động",
+      "value": 140,
+      "prefix": "> ",
+      "sub": "Thuốc không phù hợp chẩn đoán · thiếu mã ICD đi kèm · dịch vụ trùng hoặc chưa đủ thời gian.",
+      "voice": "Phần mềm tự động kiểm tra hơn một trăm bốn mươi điều kiện trước khi cho ra viện. Thuốc không phù hợp chẩn đoán, thiếu mã đi kèm, dịch vụ trùng hay chưa đủ thời gian. Hãy đọc thông báo, và bổ sung đúng mục còn thiếu."
+    },
+    {
+      "id": "e16",
+      "style": "kinetic",
+      "kicker": "Nguyên tắc",
+      "headline": "Không đổi mã ICD cho lọt, không tách lượt, không nhờ lưu hộ",
+      "highlight": [
+        "không nhờ lưu hộ"
+      ],
+      "voice": "Nguyên tắc là không đổi mã chẩn đoán cho lọt, không tách lượt khám, không nhờ tài khoản khác lưu hộ. Nếu thấy quy tắc chưa hợp lý, hãy báo Phòng Kế hoạch tổng hợp để rà soát.",
+      "art": "icon:i-documents-denied"
+    },
+    {
+      "id": "e17",
+      "kicker": "Lỗi thường gặp",
+      "headline": "Hiện tượng và cách xử lý",
+      "lines": [
+        "Mất kết nối máy chủ: kiểm tra dây mạng, cả khoa bị thì gọi Tổ CNTT",
+        "Không đăng nhập được: tắt Caps Lock và bộ gõ tiếng Việt",
+        "Người bệnh đã ra viện vẫn còn trong danh sách: Ctrl+R",
+        "Nhập nhầm khi dữ liệu đã khóa: đề nghị gửi Phòng KHTH"
+      ],
+      "voice": "Một số lỗi thường gặp. Báo mất kết nối máy chủ, kiểm tra dây mạng và thử máy khác, nếu cả khoa bị thì gọi ngay Tổ công nghệ thông tin. Không đăng nhập được, hãy tắt phím viết hoa và bộ gõ tiếng Việt. Người đã ra viện vẫn còn trong danh sách, nhấn làm tươi. Nhập nhầm khi dữ liệu đã khóa, làm đề nghị gửi Phòng Kế hoạch tổng hợp.",
+      "art": "icon:question-triangle"
+    },
+    {
+      "id": "e18",
+      "style": "stat",
+      "kicker": "Kết thúc khóa học",
+      "headline": "Bài kiểm tra 15 câu trắc nghiệm",
+      "value": 11,
+      "max": 15,
+      "suffix": "/15",
+      "sub": "Đạt từ 11 câu trở lên · Ký Bản cam kết bảo mật ngay sau bài kiểm tra.",
+      "voice": "Khóa học đến đây là kết thúc. Bài kiểm tra có mười lăm câu trắc nghiệm, đạt từ mười một câu trở lên. Ngay sau đó, anh chị nộp lại Bản cam kết bảo mật thông tin."
+    },
+    {
+      "id": "e19",
+      "style": "logo",
+      "kicker": "Cảm ơn anh chị",
+      "headline": "Đổi mật khẩu mặc định ngay hôm nay",
+      "sub": "Cần hỗ trợ: Tổ Công nghệ thông tin – Phòng Kế hoạch tổng hợp",
+      "voice": "Và nếu chưa đổi mật khẩu mặc định, xin anh chị đổi ngay trong hôm nay. Cần hỗ trợ, hãy liên hệ Tổ công nghệ thông tin, Phòng Kế hoạch tổng hợp. Cảm ơn anh chị, và chúc anh chị một khởi đầu thật tốt."
+    }
+  ]
+}

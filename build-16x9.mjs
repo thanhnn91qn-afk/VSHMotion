@@ -299,6 +299,21 @@ function styleCard(s) {
 }
 
 /** Screenshot shown WHOLE (contain, never cropped) with text beside it. */
+/**
+ * `"layout": "full"` - a software screen or a diagram has to be READ, and beside
+ * the text column it shrank to half the frame. Title on top, picture as large
+ * as the frame allows below it.
+ */
+const FULL_SHOT_CSS = `
+ .fwrap{left:90px;right:90px;width:auto;top:190px;bottom:118px;justify-content:center}
+ #frame{width:auto;max-width:100%;padding:10px}
+ #frame img{width:auto;height:740px;max-width:1720px;max-height:none}
+ .side{left:96px;right:96px;top:54px;transform:none;width:auto;display:flex;align-items:center;gap:26px}
+ .side #kicker{margin:0;flex:none}
+ .side #headline{font-size:48px;margin:0}
+ .side #sub{display:none}
+`;
+
 function styleShot(s) {
   return shell(
     `
@@ -318,7 +333,7 @@ function styleShot(s) {
  #stat b{font-size:70px;color:#7ff0c8;font-weight:800;line-height:1}
  #stat span{font-size:24px;color:#bcd6e8}
  .logobar img{background:rgba(255,255,255,.92)}
-`,
+${s.layout === "full" ? FULL_SHOT_CSS : ""}`,
     `<div class="bg"></div>
      <div class="fwrap"><div id="frame"><img src="${photoUrl(s.photo)}"></div></div>
      <div class="side"><div id="kicker">${esc(s.kicker)}</div>
@@ -365,6 +380,71 @@ function styleLines(s) {
        <h1 id="headline">${esc(s.headline)}</h1><div id="lines">${items}</div></div>
      <div class="logobar" id="logo"><img src="${logoUrl()}"></div>`,
     s.__cfg,
+  );
+}
+
+/**
+ * A situation and its two answers: what not to do, then the right way.
+ * `lines: [dont, do]` - the engine reveals both cards on the words that name
+ * them, so the right answer lands when the narration reaches it. Once it has,
+ * the wrong one is stamped and greyed: the viewer sees the verdict, not just
+ * two boxes of text.
+ */
+function styleVersus(s) {
+  const [bad = "", good = ""] = s.lines || [];
+  return shell(
+    `
+ .bg{position:absolute;inset:0;background:linear-gradient(140deg,#071e33 0%,#0e3557 60%,#071e33 100%);background-size:220% 220%}
+ .deco{position:absolute;right:-260px;top:-300px;width:900px;height:900px;border-radius:50%;
+   background:radial-gradient(circle,rgba(127,240,200,.12),rgba(127,240,200,0) 68%)}
+ .head{position:absolute;left:110px;right:110px;top:88px}
+ #kicker{display:inline-block;font-size:24px;letter-spacing:4px;text-transform:uppercase;color:#071e33;
+   background:#7ff0c8;padding:10px 24px;border-radius:6px;font-weight:800;opacity:0}
+ #headline{font-size:60px;line-height:1.14;color:#fff;margin:22px 0 0;font-weight:800;opacity:0}
+ #lines{position:absolute;left:110px;right:110px;top:370px;display:flex;gap:56px;align-items:stretch}
+ #lines .ln{position:relative;flex:1;min-height:440px;border-radius:22px;padding:0 0 34px;opacity:0;
+   background:#fff;box-shadow:0 26px 70px rgba(0,0,0,.35)}
+ .ln .band{display:flex;align-items:center;gap:16px;padding:20px 34px;border-radius:22px 22px 0 0;
+   font-size:32px;font-weight:900;letter-spacing:3px;color:#fff}
+ .ln .band i{font-style:normal;display:inline-flex;width:46px;height:46px;border-radius:50%;
+   align-items:center;justify-content:center;background:rgba(255,255,255,.25);font-size:28px}
+ .bad .band{background:#d64545} .good .band{background:#12a37a}
+ .ln p{margin:34px 40px 0;font-size:44px;line-height:1.36;color:#173247;font-weight:600}
+ .veil{position:absolute;inset:0;border-radius:22px;background:rgba(7,30,51,.55);opacity:0}
+ .stamp{position:absolute;right:26px;top:-40px;width:130px;height:130px;border-radius:50%;
+   border:9px solid #ff5a5a;color:#ff5a5a;font-size:88px;font-weight:900;line-height:112px;
+   text-align:center;background:rgba(255,255,255,.92);opacity:0;transform:scale(2.6) rotate(-18deg)}
+ .glow{position:absolute;inset:-10px;border-radius:30px;border:4px solid #7ff0c8;opacity:0}
+`,
+    `<div class="bg" data-pan></div><div class="deco"></div>
+     <div class="head"><div id="kicker">${esc(s.kicker)}</div><h1 id="headline">${esc(s.headline)}</h1></div>
+     <div id="lines">
+       <div class="ln bad"><div class="band"><i>✕</i>KHÔNG NÊN</div><p>${esc(bad)}</p>
+         <div class="veil"></div><div class="stamp">✕</div></div>
+       <div class="ln good"><div class="band"><i>✓</i>CÁCH LÀM ĐÚNG</div><p>${esc(good)}</p>
+         <div class="glow"></div></div>
+     </div>
+     <div class="logobar" id="logo"><img src="${logoUrl()}"></div>`,
+    s.__cfg,
+    `
+(function(){
+  const base = window.__frame;
+  const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  window.__frame = function(t){
+    base(t);
+    const cfg = window.__CFG;
+    const step = cfg.lineMs || 1300, start = cfg.lineStartMs || 1000;
+    const at = (cfg.lineCues && cfg.lineCues[1] != null) ? cfg.lineCues[1] : start + step;
+    // the verdict lands just after the right answer has risen into place
+    const p = ease((t - at - 380) / 520);
+    document.querySelector(".veil").style.opacity = String(p);
+    const st = document.querySelector(".stamp");
+    st.style.opacity = String(p);
+    st.style.transform = "scale(" + (2.6 - 1.6 * p).toFixed(3) + ") rotate(" + (-18 + 6 * p).toFixed(2) + "deg)";
+    const g = document.querySelector(".glow");
+    g.style.opacity = p > 0 ? String((0.35 + 0.35 * Math.sin((t - at) / 1000 * 2.4)) * p) : "0";
+  };
+})();`,
   );
 }
 
@@ -486,7 +566,7 @@ const STYLES = {
   kinetic: styleKinetic,
   chart: (s) => styleChart(s, MOTION_CTX),
   stat: (s) => styleStat(s, MOTION_CTX),
-  plain: stylePlain, logo: styleLogo,
+  plain: stylePlain, logo: styleLogo, versus: styleVersus,
 };
 
 main({

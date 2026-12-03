@@ -26,6 +26,61 @@ director (`director.mjs`) fills in style, motif, transition, sound when left bla
 
 Duration estimate before TTS: ~4.2 syllables per second of `voice`.
 
+## Page scenes: Canvas, WebGL, three.js (`pages/README.md`)
+
+When a scene needs more than the HTML styles, such as a hand-drawn diagram, a 3D
+object or a technical drawing, use `"style": "page", "page": "pages/<name>"`.
+- Existing pages: `pages/bang-trang` (whiteboard, Canvas) and `pages/may-chu-3d`
+  (server room, three.js).
+- New look: pick one of the 99 styles in `pages/CATALOG.md` (★ = suits a hospital
+  video). Read its `STYLE.md` and `demo/` in `E:\DU AN\Video\lemo-opuscar\styles\<slug>\`.
+  Then write a NEW page in Vietnamese with hospital photos. Never copy the `.md`
+  files (CC BY-NC) into the repo. Never ship lemo's demo text, maps or footage.
+- Contract: `READY`, `render(tSeconds)` as a pure function of t, `TEXTS(t)` for
+  the reading check, `EV` for frame-exact foley. Read the scene from `window.VSH`
+  via `/pages/_shared/vsh.js`.
+- The build prints `[doc kip]` when text leaves the screen before it can be read.
+  Fix that: move the line earlier, cut words or lengthen the voice.
+- Every build also writes `out/<outName>.srt` (subtitles timed to the narration).
+- Local style notes (Vietnamese, not in git): `pages/style-notes/<slug>.md`, plus
+  `_PATTERNS.md`. Its last section lists which styles fit hospital topics.
+
+## Rules for any page or new look
+
+- **Colour:** use one accent with one meaning for the whole clip, for example "the
+  step that is new" or "the decision". Things not being discussed fall back to
+  neutral grey.
+- **How things appear:** an object appears the way its medium makes it — drawn,
+  printed, cut, assembled or scanned. Never fade a whole object in. The arrow or
+  path comes first; the movement follows it.
+- **Motion:** every frame is a pure function of `t` with seeded randomness.
+  Characters step at 12 fps; the camera moves smoothly. Nothing holds still for
+  more than about 1 s unless the stillness is the point.
+- **Camera:** change scenes inside the world — through a shape, a magnifier, a match
+  cut. No slides and no cuts to black. Zoom on a log scale, with no overshoot at a
+  stop. At the key moment the subject fills at least a third of the frame height.
+- **Text:**
+  - Subtitles belong to the medium.
+  - Hold each line at least max(1.8 s, speech + 0.6 s).
+  - Use at most three text levels and one main label at a time.
+  - Hang labels from the thing they name, with units.
+  - Hold a comparison on screen for at least 2.5 s.
+- **Texture:** anchor paper, grain and hatching to the page or the object, never to the
+  screen. Line width scales with about zoom^0.6. Set mux grain to 0 when the page
+  has its own texture.
+- **Sound:**
+  - One action gives one sound, and cues come from the same timeline (`EV`).
+  - Go silent before the peak; the first sound after the silence is the hit.
+  - Start the next scene's sound about 0.5 s early (J-cut).
+  - Duck foley under the voice as well as music.
+- **Truth:**
+  - Compute numbers from the data; never type them in.
+  - Use no generated image in place of a real object or place.
+  - Use no logos and no real people's likeness.
+  - Describe what is measured; never diagnose.
+- **No acting by code:** faces and gestures drawn in code look stiff. Show the place,
+  silhouettes, hands, or faceless diagram people.
+
 ## The user's rules (each was broken once and corrected)
 
 | Rule | Instead |

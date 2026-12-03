@@ -1,0 +1,20 @@
+{
+  "brand": { "outName": "test-page-canvas-3d-16x9", "musicMood": "calm" },
+  "scenes": [
+    {
+      "id": "p01", "style": "page", "page": "pages/bang-trang",
+      "kicker": "Phần mềm dùng hằng ngày",
+      "headline": "Mọi khâu đều nối về một hệ thống",
+      "params": { "center": "FPT.eHospital" },
+      "lines": ["Tiếp đón", "Khám bệnh", "Xét nghiệm", "Chẩn đoán hình ảnh", "Dược"],
+      "voice": "Mọi khâu trong bệnh viện đều nối về một hệ thống chung: tiếp đón, khám bệnh, xét nghiệm, chẩn đoán hình ảnh và dược."
+    },
+    {
+      "id": "p02", "style": "page", "page": "pages/may-chu-3d",
+      "kicker": "An toàn thông tin",
+      "headline": "Dữ liệu người bệnh nằm ở máy chủ nội bộ",
+      "lines": ["Sao lưu mỗi ngày", "Phân quyền theo vai trò", "Ghi lại mọi lần truy cập"],
+      "voice": "Dữ liệu người bệnh nằm ở máy chủ nội bộ của bệnh viện. Hệ thống sao lưu mỗi ngày, phân quyền theo vai trò, và ghi lại mọi lần truy cập."
+    }
+  ]
+}

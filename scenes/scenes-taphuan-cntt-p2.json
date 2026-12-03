@@ -1,0 +1,221 @@
+{
+  "brand": {
+    "name": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+    "web": "vsh.org.vn",
+    "outName": "tap-huan-cntt-nv-moi-2026-phan-2",
+    "musicMood": "calm"
+  },
+  "scenes": [
+    {
+      "id": "b01",
+      "style": "kinetic",
+      "kicker": "Bài 2 / 5",
+      "headline": "Nội quy phần mềm, máy tính và mạng nội bộ",
+      "highlight": [
+        "Nội quy"
+      ],
+      "voice": "Bài hai. Nội quy sử dụng phần mềm, máy tính và mạng nội bộ. Việc nào nên làm, việc nào tuyệt đối không, và gặp sự cố thì gọi ai.",
+      "art": "icon:i-training-class"
+    },
+    {
+      "id": "b02",
+      "kicker": "Tuần làm việc đầu tiên",
+      "headline": "Bảy việc nên hoàn thành ngay",
+      "lines": [
+        "Khoa nộp phiếu khởi tạo tài khoản, rồi đổi mật khẩu mặc định",
+        "Bác sĩ nộp ảnh và chứng chỉ để đăng ký chữ ký số",
+        "Kiểm tra đúng khoa, phòng khám, kho thuốc",
+        "Ký Bản cam kết bảo mật thông tin"
+      ],
+      "voice": "Trong tuần đầu tiên, có bảy việc nên làm xong. Khoa nộp phiếu khởi tạo tài khoản, và anh chị đổi ngay mật khẩu mặc định khi nhận được. Bác sĩ nộp ảnh chân dung và chứng chỉ hành nghề để đăng ký chữ ký số. Kiểm tra mình đã thấy đúng khoa, đúng phòng khám, đúng kho thuốc. Và ký Bản cam kết bảo mật.",
+      "art": "icon:i-schedule-school-date-time"
+    },
+    {
+      "id": "b03",
+      "style": "plain",
+      "kicker": "Ba việc còn lại",
+      "headline": "Lưu số, hỏi rõ, đọc quy chế",
+      "sub": "Lưu số Tổ CNTT và số trực ngoài giờ · Hỏi máy dùng chung, máy in mặc định, đầu mối an toàn thông tin của khoa · Đọc các quy chế an toàn thông tin",
+      "voice": "Ba việc còn lại: lưu số điện thoại của Tổ công nghệ thông tin và số trực ngoài giờ. Hỏi rõ máy nào dùng chung, máy in nào mặc định, ai là đầu mối an toàn thông tin của khoa. Và đọc qua các quy chế của Bệnh viện.",
+      "art": "icon:register-book"
+    },
+    {
+      "id": "b04",
+      "kicker": "Tám điều cần nhớ · phần một",
+      "headline": "Dữ liệu là hồ sơ pháp lý và căn cứ thanh toán",
+      "lines": [
+        "Làm đến đâu, nhập đến đó",
+        "Tài khoản ai người nấy dùng",
+        "Không nhập khống, không nhập lùi",
+        "Mã ICD-10 phải khớp thuốc và dịch vụ"
+      ],
+      "voice": "Tám điều cần nhớ khi làm việc trên phần mềm. Một, làm đến đâu nhập đến đó. Hai, tài khoản ai người nấy dùng, nhập hộ hay nhờ nhập hộ đều là vi phạm. Ba, không nhập khống, không nhập lùi, không sao chép nguyên diễn biến hôm trước. Bốn, mã i xê đê phải khớp với thuốc và dịch vụ.",
+      "art": "icon:i-documents-accepted"
+    },
+    {
+      "id": "b05",
+      "kicker": "Tám điều cần nhớ · phần hai",
+      "headline": "Bị chặn thì sửa cho đúng, không tìm cách lách",
+      "lines": [
+        "Không đổi mã, không tách lượt, không nhờ lưu hộ",
+        "Hồ sơ chưa ký số là chưa hoàn thiện",
+        "Dữ liệu đã khóa: đề nghị qua Phòng KHTH",
+        "Máy và mạng chỉ dành cho công việc"
+      ],
+      "voice": "Năm, phần mềm chặn thì sửa cho đúng, không đổi mã, không tách lượt, không nhờ người khác lưu hộ. Sáu, ký số đúng hạn, vì hồ sơ chưa ký là hồ sơ chưa hoàn thiện. Bảy, dữ liệu đã khóa thì không tự sửa, mà gửi đề nghị qua Phòng Kế hoạch tổng hợp. Tám, máy và mạng chỉ dành cho công việc.",
+      "art": "icon:not-ok"
+    },
+    {
+      "id": "b06",
+      "kicker": "Thời hạn hoàn thiện dữ liệu",
+      "headline": "Việc nào phải xong trước lúc nào?",
+      "lines": [
+        "Hồ sơ ngoại trú: ngay trong ngày khám",
+        "Y lệnh, tờ điều trị: trước khi thực hiện",
+        "Ra viện: ký số xong trước khi thanh toán",
+        "Kết quả cận lâm sàng: trả và ký ngay khi có"
+      ],
+      "voice": "Về thời hạn: hồ sơ ngoại trú hoàn thiện ngay trong ngày khám. Y lệnh và tờ điều trị làm trong ngày, và trước khi thực hiện y lệnh. Tổng kết bệnh án, giấy ra viện phải ký số xong trước khi người bệnh thanh toán. Kết quả xét nghiệm, chẩn đoán hình ảnh trả và ký ngay khi có.",
+      "art": "chart"
+    },
+    {
+      "id": "b07",
+      "kicker": "Máy tính và mạng",
+      "headline": "Việc nào tự làm, việc nào báo Tổ CNTT?",
+      "lines": [
+        "Tự làm: cắm lại dây mạng, bật lại máy in, khởi động lại máy",
+        "Tự làm: khóa màn hình, tắt máy cuối ngày",
+        "Báo ngay: máy chậm bất thường, cửa sổ lạ, tệp bị đổi tên",
+        "Báo ngay: thiết bị mạng kêu lạ, có mùi khét"
+      ],
+      "voice": "Những việc anh chị tự làm được: cắm lại dây mạng bị lỏng, bật lại máy in, khởi động lại máy khi bị treo, khóa màn hình và tắt máy cuối ngày. Còn khi máy chậm bất thường, hiện cửa sổ lạ, tệp bị đổi tên, hay thiết bị mạng kêu lạ, có mùi khét, hãy báo ngay Tổ công nghệ thông tin.",
+      "art": "icon:laptop"
+    },
+    {
+      "id": "b08",
+      "kicker": "Tuyệt đối không",
+      "headline": "Chỉ một bộ phát Wi-Fi tự lắp cũng làm cả tầng mất mạng",
+      "lines": [
+        "Tự lắp Wi-Fi, router, bộ chia mạng",
+        "Dùng USB 3G/4G, điện thoại phát mạng cho máy nội bộ",
+        "Tắt, gỡ phần mềm diệt virus, tường lửa",
+        "Cho người ngoài mật khẩu Wi-Fi nội bộ"
+      ],
+      "voice": "Những việc tuyệt đối không làm trên mạng nội bộ: tự lắp bộ phát oai phai hay bộ chia mạng, dùng điện thoại phát mạng cho máy nội bộ, tắt phần mềm diệt vi rút, tự tháo lắp linh kiện, và cho người ngoài biết mật khẩu oai phai. Mạng được chia theo từng nhà, từng tầng. Chỉ một bộ phát tự lắp cũng có thể làm cả tầng mất mạng.",
+      "art": "virus"
+    },
+    {
+      "id": "b09",
+      "style": "versus",
+      "kicker": "Tình huống 1",
+      "headline": "Máy phòng điều dưỡng bị treo lúc 2 giờ sáng",
+      "lines": [
+        "Rút điện, mở máy ra xem; gọi người quen ngoài vào sửa; cắm máy cá nhân vào mạng khoa.",
+        "Khởi động lại. Vẫn lỗi thì sang máy khác, gọi số trực CNTT, ghi lại việc cần nhập bổ sung."
+      ],
+      "voice": "Tình huống một. Hai giờ sáng, máy ở phòng điều dưỡng bị treo. Không nên rút điện mở máy ra xem, gọi người quen bên ngoài vào sửa, hay mang máy cá nhân cắm vào mạng. Cách làm đúng là khởi động lại máy. Nếu vẫn không được, chuyển sang máy khác, gọi số trực công nghệ thông tin, và ghi lại những việc cần nhập bổ sung."
+    },
+    {
+      "id": "b10",
+      "style": "versus",
+      "kicker": "Tình huống 2",
+      "headline": "Khoa có thêm máy tính nhưng không còn ổ mạng",
+      "lines": [
+        "Tự mua bộ chia mạng về cắm thêm, hoặc kéo dây từ phòng bên cạnh sang.",
+        "Gửi đề xuất về Phòng KHTH – Tổ CNTT để khảo sát, lắp đặt đúng vùng mạng."
+      ],
+      "voice": "Tình huống hai. Khoa có thêm máy tính nhưng không còn ổ mạng. Không nên tự mua bộ chia mạng về cắm, hay kéo dây từ phòng bên sang. Cách làm đúng là gửi đề xuất về Tổ công nghệ thông tin, để được khảo sát và lắp đặt đúng vùng mạng."
+    },
+    {
+      "id": "b11",
+      "style": "versus",
+      "kicker": "Tình huống 3",
+      "headline": "Người nhà xin mật khẩu Wi-Fi của khoa",
+      "lines": [
+        "Đọc mật khẩu Wi-Fi nội bộ, hoặc cho người nhà dùng máy tính của khoa.",
+        "Lịch sự từ chối, hướng dẫn dùng Wi-Fi dành cho người bệnh nếu có."
+      ],
+      "voice": "Tình huống ba. Người nhà bệnh nhân xin mật khẩu oai phai của khoa. Không nên đọc mật khẩu, hay cho họ dùng máy tính của khoa. Cách làm đúng là lịch sự từ chối, và hướng dẫn họ dùng mạng dành cho người bệnh nếu có."
+    },
+    {
+      "id": "b12",
+      "style": "versus",
+      "kicker": "Tình huống 4",
+      "headline": "“Em nhập giúp chị mấy y lệnh bằng tài khoản của chị nhé”",
+      "lines": [
+        "Nhận lời vì cùng ca trực, và đọc mật khẩu cho nhau.",
+        "Đăng xuất tài khoản đồng nghiệp, đăng nhập bằng tài khoản của mình, chỉ làm việc thuộc thẩm quyền."
+      ],
+      "voice": "Tình huống bốn. Một đồng nghiệp nhờ: em nhập giúp chị mấy y lệnh bằng tài khoản của chị nhé. Không nên nhận lời chỉ vì cùng ca trực. Cách làm đúng là đăng xuất tài khoản của đồng nghiệp, đăng nhập bằng tài khoản của mình, và chỉ làm những việc thuộc thẩm quyền của mình."
+    },
+    {
+      "id": "b13",
+      "style": "versus",
+      "kicker": "Tình huống 5",
+      "headline": "Kỹ sư của hãng cắm laptop và USB vào mạng khoa",
+      "lines": [
+        "Để kỹ sư tự cắm, tự cài phần mềm vì nghĩ “họ làm quen rồi”.",
+        "Báo Tổ CNTT trước. Chỉ kết nối khi lãnh đạo đơn vị và Tổ CNTT đồng ý."
+      ],
+      "voice": "Tình huống năm. Kỹ sư của hãng thiết bị muốn cắm máy tính xách tay và u ét bê vào mạng khoa. Không nên để họ tự cắm, tự cài, chỉ vì nghĩ họ làm quen rồi. Cách làm đúng là báo Tổ công nghệ thông tin trước. Thiết bị bên ngoài chỉ được kết nối khi lãnh đạo đơn vị và Tổ công nghệ thông tin đồng ý."
+    },
+    {
+      "id": "b14",
+      "kicker": "Khi gặp lỗi",
+      "headline": "Báo thế nào để được xử lý nhanh?",
+      "lines": [
+        "Ghi nhận: chụp màn hình bằng Windows + Shift + S",
+        "Liên hệ Tổ CNTT qua kênh chính thức",
+        "Việc khẩn gọi ngay, việc thường xử lý theo lượt",
+        "Xác nhận khi lỗi đã được khắc phục"
+      ],
+      "voice": "Khi gặp lỗi, hãy chụp màn hình bằng tổ hợp phím cửa sổ, Shift và chữ S, rồi ghi lại thao tác vừa làm. Báo Tổ công nghệ thông tin qua kênh chính thức. Việc khẩn cấp thì gọi điện ngay, việc thông thường được xử lý theo lượt. Và nhớ xác nhận khi lỗi đã được khắc phục.",
+      "art": "phone"
+    },
+    {
+      "id": "b15",
+      "style": "kinetic",
+      "kicker": "Một tin báo lỗi tốt",
+      "headline": "Ai báo · ở đâu · đang làm gì · lỗi gì · gấp đến mức nào",
+      "highlight": [
+        "gấp đến mức nào"
+      ],
+      "sub": "“Em là Lan, điều dưỡng Khoa Nội, Nhà D2 tầng 3, máy ĐD-02. Em không tổng hợp được y lệnh để lĩnh thuốc, ảnh lỗi đã che tên người bệnh. Cả khoa đang chờ lĩnh thuốc ạ.”",
+      "voice": "Một tin báo tốt có đủ năm ý: ai báo, ở đâu, đang làm gì, lỗi gì, và gấp đến mức nào. Ví dụ: em là Lan, điều dưỡng Khoa Nội, nhà Đê hai tầng ba, máy Đê Đê không hai. Em không tổng hợp được y lệnh để lĩnh thuốc, ảnh lỗi em gửi kèm và đã che tên người bệnh. Cả khoa đang chờ ạ.",
+      "art": "icon:megaphone"
+    },
+    {
+      "id": "b16",
+      "style": "shot",
+      "kicker": "Trách nhiệm an toàn thông tin",
+      "headline": "Từ Giám đốc đến từng người dùng",
+      "photo": "th-trach-nhiem-attt.png",
+      "voice": "Về trách nhiệm: Giám đốc chỉ đạo chung, một Phó Giám đốc phụ trách an toàn thông tin. Bên dưới là Tổ ứng cứu sự cố, Tổ công nghệ thông tin và Tổ bảo vệ dữ liệu cá nhân. Và ở mỗi khoa phòng, có đầu mối an toàn thông tin, cùng toàn thể chúng ta.",
+      "layout": "full"
+    },
+    {
+      "id": "b17",
+      "kicker": "Văn bản cần biết",
+      "headline": "Các quyết định của Bệnh viện về an toàn thông tin",
+      "lines": [
+        "QĐ 3911: hành vi bị cấm, phòng chống mã độc",
+        "QĐ 3912: kết nối thiết bị, trách nhiệm, xử lý vi phạm",
+        "QĐ 3913: kế hoạch an ninh mạng 2026–2027",
+        "QĐ 446, 447: xử lý sự cố, quyền riêng tư người bệnh"
+      ],
+      "voice": "Các văn bản cần biết: Quyết định ba nghìn chín trăm mười một về những hành vi bị cấm và phòng chống mã độc. Quyết định ba nghìn chín trăm mười hai về kết nối thiết bị và xử lý vi phạm. Quyết định ba nghìn chín trăm mười ba về kế hoạch an ninh mạng hai năm tới. Cùng các quy trình xử lý sự cố và bảo mật quyền riêng tư của người bệnh.",
+      "art": "icon:book"
+    },
+    {
+      "id": "b18",
+      "style": "kinetic",
+      "kicker": "Xử lý vi phạm · QĐ 3912",
+      "headline": "Cố ý làm lộ thông tin người bệnh có thể bị chấm dứt hợp đồng",
+      "highlight": [
+        "chấm dứt hợp đồng"
+      ],
+      "voice": "Tùy mức độ, vi phạm có thể bị khiển trách, cảnh cáo, hoặc tạm đình chỉ công tác. Cố ý làm lộ thông tin người bệnh có thể bị chấm dứt hợp đồng.",
+      "art": "icon:warning"
+    }
+  ]
+}

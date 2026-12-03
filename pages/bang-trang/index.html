@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#f6f3ea;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+/**
+ * Whiteboard explainer (Canvas 2D), after the idea of lemo-opuscar's
+ * "Whiteboard Explainer": a marker draws the system piece by piece while the
+ * narration names it. Centre node = params.center; one box per `lines` item,
+ * each drawn on the word that names it; arrows run from the centre.
+ * params: { center: "Máy chủ HIS", accent: "#12a37a" }
+ */
+import { V, C, cue, loadFonts, loadImage, wrap } from "/pages/_shared/vsh.js";
+import { clamp, seg, eo, eio, mulberry, vnoise } from "/core/lib.js";
+
+const W = V.w, H = V.h;
+const cv = document.getElementById("c");
+cv.width = W; cv.height = H;
+const g = cv.getContext("2d");
+const ACC = V.params.accent || C.green;
+
+// --- hand-drawn geometry: polylines with a seeded wobble, drawn by arc length ---
+function wobbly(pts, seed, amp = 2.2) {
+  const out = [];
+  const r = mulberry(seed);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+    const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(len / 14));
+    const nx = -(y1 - y0) / len, ny = (x1 - x0) / len, off = r() * 50;
+    for (let k = 0; k < n; k++) {
+      const u = k / n, w = (vnoise(off + u * 4) - 0.5) * 2 * amp;
+      out.push([x0 + (x1 - x0) * u + nx * w, y0 + (y1 - y0) * u + ny * w]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function rectPts(x, y, w, h, seed) {
+  // overshoot the closing corner a little, the way a marker does
+  return wobbly([[x + 6, y], [x + w, y + 2], [x + w - 2, y + h], [x, y + h - 2], [x + 2, y - 4], [x + 26, y + 1]], seed);
+}
+function drawPartial(pts, p, width, color) {
+  if (p <= 0) return;
+  let L = 0;
+  const seglen = [];
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seglen.push(d); L += d; }
+  let left = L * clamp(p);
+  g.strokeStyle = color; g.lineWidth = width; g.lineCap = "round"; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length && left > 0; i++) {
+    const d = seglen[i - 1], u = Math.min(1, left / d);
+    g.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u);
+    left -= d;
+  }
+  g.stroke();
+}
+function arrow(x0, y0, x1, y1, p, seed) {
+  const pts = wobbly([[x0, y0], [x1, y1]], seed, 1.6);
+  drawPartial(pts, p, 5, C.ink);
+  if (p >= 1) {
+    const a = Math.atan2(y1 - y0, x1 - x0), s = 22;
+    g.beginPath();
+    g.moveTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45)); g.lineTo(x1, y1);
+    g.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); g.stroke();
+  }
+}
+
+// --- layout ---
+const items = V.lines.length ? V.lines : ["Tiếp đón", "Khám bệnh", "Xét nghiệm", "Chẩn đoán hình ảnh", "Dược"];
+const CX = W / 2, CY = H * 0.6;
+const center = V.params.center || "Hệ thống";
+const BW = 330, BH = 120;
+const nodes = items.map((text, i) => {
+  // spread on an ellipse from upper-left, round the bottom, to upper-right,
+  // leaving the top for the headline
+  const deg = items.length === 1 ? 270 : 160 + i * 220 / (items.length - 1);
+  const a = deg * Math.PI / 180, rx = W * 0.36, ry = H * 0.28;
+  const x = CX + rx * Math.cos(a) - BW / 2, y = CY - ry * Math.sin(a) - BH / 2;
+  return { text, x, y, t: cue(i, items.length, 1.6), seed: 101 + i * 17 };
+});
+const centerBox = { x: CX - 210, y: CY - 70, w: 420, h: 140 };
+
+let logo = null;
+let paper = null;
+function makePaper() {
+  // fixed grain, drawn once: deterministic and cheap per frame
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const p = c.getContext("2d"); p.fillStyle = C.paper; p.fillRect(0, 0, W, H);
+  const r = mulberry(7);
+  for (let i = 0; i < 9000; i++) { p.fillStyle = `rgba(23,50,71,${r() * 0.035})`; p.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }
+  return c;
+}
+
+const texts = [];
+function label(id, text, x, y, size, weight, color, alpha, maxW) {
+  if (alpha <= 0) return;
+  g.font = `${weight} ${size}px BVP`; g.fillStyle = color; g.globalAlpha = alpha;
+  g.textAlign = "center"; g.textBaseline = "middle";
+  const lines = wrap(g, text, maxW);
+  const lh = size * 1.22, top = y - (lines.length - 1) * lh / 2;
+  lines.forEach((l, k) => g.fillText(l, x, top + k * lh));
+  g.globalAlpha = 1;
+  if (alpha > 0.9) texts.push({ id, text, x0: x - maxW / 2, y0: top - lh / 2, x1: x + maxW / 2, y1: top + (lines.length - 0.5) * lh });
+}
+
+window.render = (t) => {
+  texts.length = 0;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(paper, 0, 0);
+  // slow push-in over the scene: the board is never quite still
+  const z = 1 + 0.035 * eio(t / V.dur);
+  g.setTransform(z, 0, 0, z, CX * (1 - z), CY * (1 - z));
+
+  // headline + marker underline sweeping under it
+  g.font = `800 64px BVP`;
+  const hw = Math.min(W - 240, g.measureText(V.headline).width);
+  const hp = eo(seg(t, 0.1, 0.7));
+  g.fillStyle = ACC; g.globalAlpha = 0.28;
+  g.fillRect(CX - hw / 2 - 12, 150, (hw + 24) * eo(seg(t, 0.4, 1.3)), 34);
+  g.globalAlpha = 1;
+  label("headline", V.headline, CX, 140 + (1 - hp) * 14, 64, 800, C.ink, hp, W - 240);
+  if (V.kicker) label("kicker", V.kicker.toUpperCase(), CX, 70, 26, 700, ACC, eo(seg(t, 0, 0.5)), W - 400);
+
+  // centre node
+  const b = centerBox;
+  drawPartial(rectPts(b.x, b.y, b.w, b.h, 3), eio(seg(t, 0.5, 1.4)), 7, C.ink);
+  label("center", center, CX, CY, 44, 800, C.ink, eo(seg(t, 1.1, 1.6)), b.w - 40);
+
+  // nodes, each on its cue: arrow first, then the box, then the word
+  for (const [i, n] of nodes.entries()) {
+    const nx = n.x + BW / 2, ny = n.y + BH / 2;
+    const dx = nx - CX, dy = ny - CY, d = Math.hypot(dx, dy);
+    const sx = CX + dx / d * 230, sy = CY + dy / d * 90;
+    const ex = nx - dx / d * (BW / 2 + 14), ey = ny - dy / d * (BH / 2 + 14);
+    arrow(sx, sy, ex, ey, eio(seg(t, n.t - 0.35, n.t + 0.05)), n.seed);
+    g.fillStyle = "rgba(127,240,200,.25)";
+    if (t > n.t + 0.4) { g.globalAlpha = eo(seg(t, n.t + 0.4, n.t + 0.9)); g.fillRect(n.x + 8, n.y + 8, BW - 16, BH - 16); g.globalAlpha = 1; }
+    drawPartial(rectPts(n.x, n.y, BW, BH, n.seed), eio(seg(t, n.t, n.t + 0.55)), 6, C.ink);
+    label("n" + i, n.text, nx, ny, 36, 700, C.ink, eo(seg(t, n.t + 0.35, n.t + 0.75)), BW - 36);
+  }
+
+  // logo stays still, outside the push-in
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (logo) { const lw = 300, lh = lw * logo.height / logo.width; g.drawImage(logo, W - lw - 40, H - lh - 32, lw, lh); }
+};
+window.TEXTS = () => texts.slice();
+// foley for tools/page-sfx.py: a marker tap as each box starts, a soft pop as its word lands
+window.EV = [
+  { t: 0.5, sfx: "click", gain: 0.6 },
+  ...nodes.flatMap((n, i) => [
+    { t: n.t, sfx: "click", gain: 0.55, pan: (n.x + BW / 2) / W * 2 - 1 },
+    { t: n.t + 0.4, sfx: "pop", gain: 0.35, pan: (n.x + BW / 2) / W * 2 - 1 },
+  ]),
+];
+window.DUR = V.dur;
+
+await loadFonts();
+paper = makePaper();
+logo = await loadImage(V.logo).catch(() => null);
+window.render(0);
+window.READY = true;
+</script></body></html>

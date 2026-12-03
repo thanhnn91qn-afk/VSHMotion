@@ -18,7 +18,7 @@ import { XFADE_NAMES } from "./assemble.mjs";
 const NEEDS_PHOTO = new Set(["cinematic", "split", "glass", "caption", "wipe", "card", "shot"]);
 
 /** Styles that reveal a `lines` array. */
-const USES_LINES = new Set(["lines"]);
+const USES_LINES = new Set(["lines", "versus"]);
 
 export function checkScenes(cfg, { styles, root }) {
   const errors = [];
@@ -73,6 +73,11 @@ export function checkScenes(cfg, { styles, root }) {
         if (!Number.isFinite(Number(x?.value))) errors.push(`${at}: chart[${k}] "value" phai la so`);
       });
     }
+    if (s.style === "page") {
+      if (!s.page) errors.push(`${at}: style "page" can "page" - thu muc trang, vi du "pages/so-do-mang"`);
+      else if (!existsSync(join(root, s.page, "index.html")))
+        errors.push(`${at}: khong tim thay ${s.page}/index.html`);
+    }
     if (s.style === "stat" && !Number.isFinite(Number(s.value)))
       errors.push(`${at}: style "stat" can "value" la mot con so`);
     if (s.transition && s.transition !== "none" && !XFADE_NAMES.has(s.transition))
@@ -89,7 +94,7 @@ export function checkScenes(cfg, { styles, root }) {
 
     let art = null;
     try {
-      art = s.photo ? null : pickArt(s);
+      art = s.photo || s.style === "page" ? null : pickArt(s);
     } catch (e) {
       errors.push(`${at}: ${e.message}`);
     }

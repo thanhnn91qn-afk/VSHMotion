@@ -1,0 +1,162 @@
+{
+  "brand": {
+    "name": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+    "web": "vsh.org.vn",
+    "outName": "tap-huan-cntt-nv-moi-2026-phan-4",
+    "musicMood": "calm"
+  },
+  "scenes": [
+    {
+      "id": "d01",
+      "style": "kinetic",
+      "kicker": "Bài 4 / 5",
+      "headline": "Tài khoản, mật khẩu và chữ ký số",
+      "highlight": [
+        "chữ ký số"
+      ],
+      "voice": "Bài bốn. Tài khoản, mật khẩu và chữ ký số. Từ lúc nhận tài khoản đến khi ký số, theo đúng quy trình của Bệnh viện.",
+      "art": "icon:fingerprint"
+    },
+    {
+      "id": "d02",
+      "style": "chart",
+      "kicker": "Nhân viên mới được cấp",
+      "headline": "Bao lâu thì có từng tài khoản?",
+      "unit": "ngày",
+      "chart": [
+        {
+          "label": "FPT.eHospital",
+          "value": 1,
+          "suffix": " ngày"
+        },
+        {
+          "label": "Email công vụ",
+          "value": 7,
+          "suffix": " ngày"
+        },
+        {
+          "label": "Chữ ký số tập trung",
+          "value": 7,
+          "suffix": " ngày"
+        }
+      ],
+      "voice": "Tài khoản phần mềm ép pê tê i hót pi tồ có sau một ngày làm việc, với quyền mặc định theo khoa. Thư điện tử công vụ mất khoảng một tuần. Chữ ký số tập trung đăng ký qua Ban Cơ yếu Chính phủ, cũng mất khoảng một tuần. Bác sĩ có kê đơn thì có thêm tài khoản đơn thuốc quốc gia."
+    },
+    {
+      "id": "d03",
+      "kicker": "Quy trình khởi tạo tài khoản",
+      "headline": "Từ Phòng TCCB đến tay người dùng",
+      "lines": [
+        "Phòng TCCB gửi danh sách nhân viên mới (BM 01/01)",
+        "Khoa nộp phiếu khởi tạo có lãnh đạo xác nhận (BM 01/03)",
+        "Công khai người hành nghề, ánh xạ cổng BHXH",
+        "Tổ CNTT tạo tài khoản, bàn giao bằng văn bản (BM 01/02)"
+      ],
+      "voice": "Quy trình như sau. Phòng Tổ chức cán bộ gửi danh sách nhân viên mới. Khoa nộp phiếu khởi tạo tài khoản có lãnh đạo xác nhận. Thông tin người hành nghề được công khai và ánh xạ lên cổng bảo hiểm xã hội. Rồi Tổ công nghệ thông tin tạo tài khoản, và bàn giao cho khoa bằng văn bản.",
+      "art": "icon:health-worker-form"
+    },
+    {
+      "id": "d04",
+      "kicker": "Mỗi trường hợp",
+      "headline": "Cần giấy tờ gì, xử lý trong bao lâu?",
+      "lines": [
+        "Thêm quyền, đổi khoa, đặt lại mật khẩu: phiếu BM 01/03, trong ngày",
+        "Thôi việc, nghỉ hưu: khóa trong ngày, thu hồi chữ ký số",
+        "Tài khoản chỉ khóa, không xóa, để còn truy vết"
+      ],
+      "voice": "Cần thêm quyền, đổi khoa hay đặt lại mật khẩu, khoa gửi phiếu hiệu chỉnh và được xử lý trong ngày. Khi thôi việc hay nghỉ hưu, tài khoản bị khóa trong ngày và chữ ký số bị thu hồi. Tài khoản chỉ khóa chứ không xóa, để còn truy vết dữ liệu.",
+      "art": "icon:ui-folder"
+    },
+    {
+      "id": "d05",
+      "kicker": "Bác sĩ mới hỏi",
+      "headline": "Vì sao chưa kê đơn điện tử được ngay?",
+      "lines": [
+        "Ngày 1–2: đăng nhập, khám bệnh, chỉ định được",
+        "Khoảng 1 tuần: chữ ký số và đơn thuốc quốc gia được duyệt",
+        "Muốn nhanh: nộp ngay ảnh, PDF chứng chỉ hành nghề, CCCD"
+      ],
+      "voice": "Nhiều bác sĩ mới hỏi: vì sao chưa kê đơn điện tử được ngay? Ngày đầu tiên đã đăng nhập, khám và chỉ định được. Nhưng chữ ký số và kết nối đơn thuốc quốc gia cần khoảng một tuần để được phê duyệt. Muốn nhanh hơn, hãy nộp ngay ảnh chân dung, bản chứng chỉ hành nghề và căn cước.",
+      "art": "icon:doctor"
+    },
+    {
+      "id": "d06",
+      "style": "shot",
+      "kicker": "Thực hành",
+      "headline": "Đăng nhập lần đầu",
+      "photo": "th-ehos-dang-nhap.png",
+      "voice": "Thực hành đăng nhập lần đầu. Lấy tên tài khoản và mật khẩu mặc định trong danh sách bàn giao của khoa. Chọn ngôn ngữ tiếng Việt, để nguyên ngày làm việc là hôm nay, bấm Đồng ý, rồi nhìn thanh trạng thái để chắc chắn đúng tên mình, đúng khoa."
+    },
+    {
+      "id": "d07",
+      "style": "shot",
+      "kicker": "Thực hành",
+      "headline": "Đổi mật khẩu: Hệ thống → Đổi mật khẩu",
+      "photo": "th-ehos-doi-mat-khau.png",
+      "voice": "Ngay sau đó, đổi mật khẩu. Vào menu Hệ thống, chọn Đổi mật khẩu. Nhập mật khẩu cũ, mật khẩu mới, nhập lại một lần nữa, rồi bấm OK. Lưu ý, phần mềm chỉ nhận chữ cái và chữ số, ít nhất tám ký tự. Đăng xuất và đăng nhập lại để thử."
+    },
+    {
+      "id": "d08",
+      "style": "kinetic",
+      "kicker": "Về mật khẩu mặc định",
+      "headline": "Chưa đổi mật khẩu là tài khoản đang mở cho bất kỳ ai",
+      "highlight": [
+        "bất kỳ ai"
+      ],
+      "voice": "Xin nhấn mạnh: mật khẩu bàn giao giống nhau cho nhiều người. Nếu chưa đổi, tài khoản của anh chị đang mở cho bất kỳ ai cũng có thể dùng, và mọi thao tác sẽ mang tên anh chị.",
+      "art": "icon:no"
+    },
+    {
+      "id": "d09",
+      "style": "shot",
+      "kicker": "Làm việc ở nhiều nơi",
+      "headline": "Chọn đúng khoa, phòng trước khi làm",
+      "photo": "th-ehos-doi-khoa.png",
+      "voice": "Làm việc ở nhiều nơi thì vào Hệ thống, chọn Thay đổi khoa phòng ban. Chọn khoa, phòng và đơn vị thu ngân, rồi bấm Đồng ý. Ai quản lý nhiều kho thuốc thì vào Hệ thống, chọn Thay đổi kho dược."
+    },
+    {
+      "id": "d10",
+      "style": "shot",
+      "kicker": "Tạm rời máy",
+      "headline": "Khóa màn hình, quay lại chỉ cần nhập mật khẩu",
+      "photo": "th-ehos-khoa-man-hinh.png",
+      "voice": "Khi tạm rời máy, dùng chức năng Tạm khóa màn hình của phần mềm, hoặc nhấn phím cửa sổ cộng chữ L. Quay lại, chỉ cần nhập mật khẩu và bấm Mở."
+    },
+    {
+      "id": "d11",
+      "kicker": "Hỏi nhanh, đáp gọn",
+      "headline": "Những câu hỏi thường gặp",
+      "lines": [
+        "Quên mật khẩu? Khoa gửi phiếu reset; trực đêm gọi số trực CNTT",
+        "Sang máy khác không thấy phòng khám? Thay đổi Khoa/Phòng ban",
+        "Ba ngày chưa ký số được? Bình thường, cần khoảng một tuần",
+        "Có người gọi hỏi mật khẩu? Không cung cấp cho bất kỳ ai"
+      ],
+      "voice": "Một vài câu hỏi thường gặp. Quên mật khẩu, khoa gửi phiếu đặt lại, hoặc nếu đang trực đêm thì gọi số trực công nghệ thông tin. Sang máy khác không thấy phòng khám của mình, hãy vào Thay đổi khoa phòng ban. Ba ngày rồi mà bác sĩ mới chưa ký số được, điều đó bình thường. Và có người gọi hỏi mật khẩu, tuyệt đối không cung cấp.",
+      "art": "icon:question-circle"
+    },
+    {
+      "id": "d12",
+      "kicker": "Chữ ký số tập trung",
+      "headline": "Ký là chịu trách nhiệm",
+      "lines": [
+        "Ký trên phần mềm, xác nhận bằng OTP, vân tay, khuôn mặt",
+        "Mất điện thoại, lộ mã PIN: báo ngay để tạm dừng",
+        "Không ký được: kiểm tra mạng, mã PIN, hạn chứng thư"
+      ],
+      "voice": "Với chữ ký số tập trung, anh chị bấm ký trên phần mềm rồi xác nhận trên điện thoại bằng mã ô tê pê, vân tay hoặc khuôn mặt. Mất điện thoại hay lộ mã pin, báo ngay để tạm dừng chữ ký. Không ký được thì kiểm tra mạng trên điện thoại, mã pin và thời hạn chứng thư.",
+      "art": "icon:mobile"
+    },
+    {
+      "id": "d13",
+      "style": "kinetic",
+      "kicker": "Xin đặc biệt lưu ý",
+      "headline": "Không ký hộ, không giao mã PIN, OTP hay điện thoại cho người khác",
+      "highlight": [
+        "Không ký hộ"
+      ],
+      "voice": "Xin đặc biệt lưu ý: không ký hộ, và không giao mã pin, mã ô tê pê, hay chiếc điện thoại đã đăng nhập cho người khác, kể cả khi được nhờ ký giúp mấy phiếu.",
+      "art": "icon:security-worker"
+    }
+  ]
+}

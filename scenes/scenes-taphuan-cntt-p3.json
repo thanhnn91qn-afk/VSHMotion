@@ -1,0 +1,297 @@
+{
+  "brand": {
+    "name": "Bệnh viện Việt Nam - Thụy Điển Uông Bí",
+    "web": "vsh.org.vn",
+    "outName": "tap-huan-cntt-nv-moi-2026-phan-3",
+    "musicMood": "warm"
+  },
+  "scenes": [
+    {
+      "id": "c01",
+      "style": "kinetic",
+      "kicker": "Bài 3 / 5",
+      "headline": "Bảo mật thông tin người bệnh, phòng tránh lừa đảo và mã độc",
+      "highlight": [
+        "Bảo mật thông tin"
+      ],
+      "voice": "Bài ba, bài quan trọng nhất. Bảo mật thông tin người bệnh, phòng tránh lừa đảo và mã độc. Mười tình huống có thật, và cách xử lý đúng cho từng tình huống.",
+      "art": "icon:health-data-security"
+    },
+    {
+      "id": "c02",
+      "kicker": "Vì sao bài này đặc biệt",
+      "headline": "Chỉ một cú bấm nhầm là đủ",
+      "lines": [
+        "Mỗi ngày ta thấy họ tên, CCCD, thẻ BHYT, bệnh tật của hàng chục người",
+        "Phần lớn sự cố bắt đầu từ một email, một USB, một lần cho mượn mật khẩu",
+        "Phần mềm ghi lại ai xem hồ sơ nào, lúc nào, trên máy nào"
+      ],
+      "voice": "Vì sao bài này đặc biệt? Mỗi ngày, chúng ta nhìn thấy họ tên, căn cước, thẻ bảo hiểm và bệnh tật của hàng chục người. Phần lớn sự cố bắt đầu chỉ từ một thư lừa đảo, một chiếc u ét bê lạ, hay một lần cho mượn mật khẩu. Và phần mềm ghi lại tất cả: ai đã xem hồ sơ nào, vào lúc nào, trên máy nào.",
+      "art": "icon:alert-circle"
+    },
+    {
+      "id": "c03",
+      "style": "stat",
+      "kicker": "Đã được Công an tỉnh phê duyệt",
+      "headline": "Hệ thống thông tin của Bệnh viện đạt an toàn cấp độ 2",
+      "value": 2,
+      "max": 5,
+      "prefix": "Cấp ",
+      "sub": "Theo Quyết định 778/QĐ-CAT-ANM ngày 05/3/2026; tiếp tục giữ cấp độ theo Luật An ninh mạng 2025.",
+      "voice": "Hệ thống thông tin của Bệnh viện đã được Công an tỉnh phê duyệt an toàn cấp độ hai, và tiếp tục giữ cấp độ này theo Luật An ninh mạng mới. Nhưng kỹ thuật chỉ có tác dụng khi từng người làm đúng quy định."
+    },
+    {
+      "id": "c04",
+      "style": "stat",
+      "kicker": "Mục tiêu đến năm 2027",
+      "headline": "Giảm ít nhất một nửa số sự cố do người dùng gây ra",
+      "value": 50,
+      "max": 100,
+      "prefix": "≥ ",
+      "suffix": "%",
+      "sub": "Mỗi người dùng là một lớp bảo vệ.",
+      "voice": "Mục tiêu đến năm hai nghìn không trăm hai mươi bảy: giảm ít nhất một nửa số sự cố do người dùng gây ra. Mỗi người dùng chính là một lớp bảo vệ."
+    },
+    {
+      "id": "c05",
+      "kicker": "Dữ liệu người bệnh",
+      "headline": "Có dữ liệu cần bảo vệ, có dữ liệu bảo vệ ở mức cao nhất",
+      "lines": [
+        "Cơ bản: họ tên, ngày sinh, địa chỉ, CCCD, số thẻ BHYT",
+        "Nhạy cảm: bệnh án, chẩn đoán, đơn thuốc, xét nghiệm",
+        "Đặc biệt nhạy cảm: HIV, tâm thần, sức khỏe sinh sản"
+      ],
+      "voice": "Dữ liệu cơ bản như họ tên, ngày sinh, địa chỉ, số căn cước, số thẻ bảo hiểm cần được bảo vệ. Còn dữ liệu nhạy cảm như bệnh án, chẩn đoán, đơn thuốc, kết quả xét nghiệm, đặc biệt là những thông tin về bệnh truyền nhiễm, tâm thần hay sức khỏe sinh sản, phải được bảo vệ ở mức cao nhất.",
+      "art": "brain"
+    },
+    {
+      "id": "c06",
+      "kicker": "Ba nguyên tắc mỗi ngày",
+      "headline": "Cần biết mới xem · đúng mục đích · không ra kênh ngoài",
+      "lines": [
+        "Chỉ mở hồ sơ người bệnh mình trực tiếp chăm sóc",
+        "Thông tin khám chữa bệnh chỉ dùng cho khám chữa bệnh",
+        "Không chụp, không gửi Zalo, không chép USB, không dán vào AI công cộng"
+      ],
+      "voice": "Ba nguyên tắc cho mỗi ngày. Cần biết mới xem: chỉ mở hồ sơ của người bệnh mình đang trực tiếp chăm sóc. Dùng đúng mục đích. Và không đưa ra kênh ngoài: không chụp ảnh, không gửi Za lô, không chép ra u ét bê, không dán vào công cụ trí tuệ nhân tạo công cộng.",
+      "art": "check"
+    },
+    {
+      "id": "c07",
+      "style": "versus",
+      "kicker": "Tình huống 1",
+      "headline": "Hỏi ý kiến qua nhóm Zalo của khoa",
+      "lines": [
+        "Chụp kết quả xét nghiệm có họ tên người bệnh rồi gửi vào nhóm Zalo.",
+        "Trao đổi trên phần mềm hoặc gọi điện. Buộc phải gửi ảnh thì che họ tên, mã y tế, xóa ngay khi xong."
+      ],
+      "voice": "Bây giờ là mười tình huống thực tế. Tình huống một: hỏi ý kiến qua nhóm Za lô của khoa. Không nên chụp kết quả xét nghiệm có họ tên người bệnh rồi gửi vào nhóm. Cách làm đúng là trao đổi trên phần mềm, hoặc gọi điện trực tiếp. Nếu buộc phải gửi ảnh, hãy che họ tên và mã y tế, chỉ gửi cho người cần biết, và xóa ngay khi xong."
+    },
+    {
+      "id": "c08",
+      "style": "versus",
+      "kicker": "Tình huống 2",
+      "headline": "Người nhà gọi điện hỏi kết quả",
+      "lines": [
+        "Đọc chẩn đoán qua điện thoại cho người tự xưng là con của người bệnh.",
+        "Chưa xác minh thì không cung cấp. Mời đến trực tiếp kèm giấy tờ, hoặc để người bệnh tự tra cứu."
+      ],
+      "voice": "Tình huống hai: một người gọi điện, tự xưng là con của người bệnh, hỏi kết quả. Không nên đọc chẩn đoán qua điện thoại. Cách làm đúng là không cung cấp thông tin khi chưa xác minh được người hỏi. Mời họ đến trực tiếp kèm giấy tờ, hoặc hướng dẫn người bệnh tự tra cứu."
+    },
+    {
+      "id": "c09",
+      "style": "versus",
+      "kicker": "Tình huống 3",
+      "headline": "Chia sẻ “ca bệnh hay” lên mạng xã hội",
+      "lines": [
+        "Đăng ảnh vết mổ, phim X-quang, ảnh người bệnh đã che mặt lên Facebook, TikTok.",
+        "Không đăng. Dùng cho đào tạo, truyền thông phải có đồng ý bằng văn bản và phê duyệt của Bệnh viện."
+      ],
+      "voice": "Tình huống ba: một ca bệnh hay, muốn chia sẻ lên mạng xã hội. Không nên đăng ảnh vết mổ, phim chụp, hay ảnh người bệnh dù đã che mặt, vì người khác vẫn nhận ra qua bối cảnh. Muốn dùng cho đào tạo hay truyền thông, phải có đồng ý bằng văn bản của người bệnh và phê duyệt của Bệnh viện."
+    },
+    {
+      "id": "c10",
+      "style": "versus",
+      "kicker": "Tình huống 4",
+      "headline": "Xem hồ sơ của hàng xóm “cho biết”",
+      "lines": [
+        "Mở phần mềm xem chẩn đoán của người quen đang điều trị ở khoa khác.",
+        "Không mở. Nhật ký truy cập đã ghi tên mình – đó là vi phạm, dù không kể với ai."
+      ],
+      "voice": "Tình huống bốn: tò mò muốn xem chẩn đoán của một người hàng xóm đang nằm ở khoa khác. Không nên mở. Nhật ký truy cập đã ghi lại tên chúng ta, và đó đã là vi phạm, dù không kể cho ai."
+    },
+    {
+      "id": "c11",
+      "style": "versus",
+      "kicker": "Tình huống 5",
+      "headline": "Nhờ ChatGPT tóm tắt bệnh án",
+      "lines": [
+        "Dán nguyên bệnh án có họ tên người bệnh vào ChatGPT, Gemini hay công cụ dịch trực tuyến.",
+        "Chỉ hỏi kiến thức chung. Công cụ AI của Bệnh viện chạy trên máy chủ nội bộ, dữ liệu không ra ngoài."
+      ],
+      "voice": "Tình huống năm: nhờ chát gi pi ti tóm tắt bệnh án. Không nên dán nguyên bệnh án có họ tên người bệnh vào các công cụ trí tuệ nhân tạo hay công cụ dịch trực tuyến. Cách làm đúng là chỉ hỏi những kiến thức chung. Công cụ do Bệnh viện triển khai chạy trên máy chủ nội bộ, nên dữ liệu không đi ra ngoài."
+    },
+    {
+      "id": "c12",
+      "style": "versus",
+      "kicker": "Tình huống 6",
+      "headline": "Email “BHXH thông báo hồ sơ bị lỗi”",
+      "lines": [
+        "Bấm vào đường link trong email, nhập tài khoản, mật khẩu và mã OTP để “xác minh”.",
+        "Dừng – Kiểm tra – Báo cáo: không bấm link, gọi Phòng KHTH hoặc quầy BHYT, chuyển email cho Tổ CNTT."
+      ],
+      "voice": "Tình huống sáu: một thư điện tử báo, bảo hiểm xã hội thông báo hồ sơ bị lỗi. Không nên bấm vào đường liên kết, rồi nhập tài khoản, mật khẩu và mã ô tê pê để xác minh. Hãy nhớ ba bước: dừng lại, kiểm tra, báo cáo. Không bấm liên kết, gọi Phòng Kế hoạch tổng hợp để xác minh, rồi chuyển thư cho Tổ công nghệ thông tin."
+    },
+    {
+      "id": "c13",
+      "style": "shot",
+      "kicker": "Năm dấu hiệu nhận biết",
+      "headline": "Một email lừa đảo trông như thế nào?",
+      "photo": "th-email-lua-dao.png",
+      "voice": "Năm dấu hiệu của một thư lừa đảo. Tên miền giả mạo, không phải tên miền chấm gov chấm vn chính thức. Giọng điệu khẩn cấp, dọa khóa tài khoản. Tệp đính kèm nén hoặc tệp chạy lạ. Đường liên kết không phải cổng chính thức. Và cuối cùng, yêu cầu mật khẩu, mã ô tê pê.",
+      "layout": "full"
+    },
+    {
+      "id": "c14",
+      "style": "versus",
+      "kicker": "Tình huống 7",
+      "headline": "“Tổ CNTT cần mật khẩu để cập nhật hệ thống”",
+      "lines": [
+        "Đọc mật khẩu qua điện thoại vì nghĩ người gọi là cán bộ Bệnh viện.",
+        "Lịch sự từ chối. Tổ CNTT không bao giờ hỏi mật khẩu. Ghi lại số máy và báo Tổ CNTT."
+      ],
+      "voice": "Tình huống bảy: có người gọi điện, nói Tổ công nghệ thông tin cần mật khẩu để cập nhật hệ thống. Không nên đọc mật khẩu. Hãy lịch sự từ chối, vì Tổ công nghệ thông tin không bao giờ hỏi mật khẩu của ai. Ghi lại số máy gọi đến, và báo cho Tổ công nghệ thông tin."
+    },
+    {
+      "id": "c15",
+      "style": "versus",
+      "kicker": "Tình huống 8",
+      "headline": "USB của đồng nghiệp hoặc đại diện hãng thuốc",
+      "lines": [
+        "Cắm USB không rõ nguồn gốc vào máy của khoa để mở tài liệu, in bài.",
+        "Không cắm USB lạ; thật cần thì nhờ Tổ CNTT quét virus trước. Không chép dữ liệu người bệnh ra USB."
+      ],
+      "voice": "Tình huống tám: một chiếc u ét bê của đồng nghiệp, hay của đại diện hãng thuốc. Không nên cắm u ét bê không rõ nguồn gốc vào máy của khoa. Nếu thật cần, nhờ Tổ công nghệ thông tin quét vi rút trước. Và không bao giờ chép dữ liệu người bệnh ra u ét bê cá nhân."
+    },
+    {
+      "id": "c16",
+      "style": "versus",
+      "kicker": "Tình huống 9",
+      "headline": "Người bệnh đề nghị xóa thông tin của mình",
+      "lines": [
+        "Tự sửa, tự xóa dữ liệu trên phần mềm, hoặc từ chối ngay.",
+        "Ghi nhận và hướng dẫn đến Tổ Công tác xã hội hoặc Tổ bảo vệ dữ liệu cá nhân. Bệnh án vẫn lưu theo quy định."
+      ],
+      "voice": "Tình huống chín: người bệnh đề nghị xóa thông tin của mình. Không nên tự xóa dữ liệu, cũng không nên từ chối ngay. Cách làm đúng là ghi nhận đề nghị, và hướng dẫn người bệnh đến Tổ Công tác xã hội hoặc Tổ bảo vệ dữ liệu cá nhân. Hồ sơ bệnh án vẫn phải được lưu trữ theo quy định."
+    },
+    {
+      "id": "c17",
+      "style": "versus",
+      "kicker": "Tình huống 10",
+      "headline": "Màn hình báo “Tệp đã bị mã hóa, hãy trả tiền”",
+      "lines": [
+        "Tắt máy, tự tải phần mềm diệt virus về chạy, rồi lặng lẽ chuyển sang máy khác.",
+        "Rút ngay dây mạng nhưng không tắt nguồn, gọi Tổ CNTT, báo lãnh đạo khoa, ghi lại thời điểm."
+      ],
+      "voice": "Tình huống mười, nguy hiểm nhất: màn hình báo các tệp đã bị mã hóa, hãy trả tiền để khôi phục. Không nên tắt máy, tự tải phần mềm về chạy, rồi lặng lẽ chuyển sang máy khác. Cách làm đúng: rút ngay dây mạng nhưng không tắt nguồn, gọi Tổ công nghệ thông tin, báo lãnh đạo khoa, và ghi lại thời điểm xảy ra."
+    },
+    {
+      "id": "c18",
+      "kicker": "Mật khẩu an toàn",
+      "headline": "Đặt và giữ mật khẩu thế nào?",
+      "lines": [
+        "Ít nhất 8 ký tự, có chữ hoa, chữ thường, chữ số",
+        "Dùng cụm dễ nhớ như ToiTrucDem3Thu",
+        "Không dán cạnh màn hình, không dùng chung với Facebook, ngân hàng",
+        "Nghi bị lộ thì đổi ngay"
+      ],
+      "voice": "Đặt mật khẩu thế nào cho an toàn? Ít nhất tám ký tự, kết hợp chữ hoa, chữ thường và chữ số. Dùng một cụm từ dễ nhớ, ví dụ tôi trực đêm thứ ba, viết liền. Tránh ngày sinh, số điện thoại. Không dán cạnh màn hình, không dùng trùng với mật khẩu phây búc hay ngân hàng. Nghi bị lộ thì đổi ngay.",
+      "art": "icon:ui-secure"
+    },
+    {
+      "id": "c19",
+      "kicker": "Thói quen tại bàn làm việc",
+      "headline": "Những việc nhỏ chặn được sự cố lớn",
+      "lines": [
+        "Rời máy dù một phút: Windows + L",
+        "Hết ca: đăng xuất phần mềm",
+        "In xong lấy ngay; bản hỏng có tên người bệnh thì xé hủy",
+        "Không chụp màn hình phần mềm bằng điện thoại cá nhân"
+      ],
+      "voice": "Những thói quen nhỏ tại bàn làm việc: rời máy dù chỉ một phút, nhấn phím cửa sổ cộng chữ L để khóa màn hình. Hết ca thì đăng xuất phần mềm. In xong lấy ngay, bản in hỏng có tên người bệnh thì xé hủy. Và không dùng điện thoại cá nhân chụp màn hình phần mềm.",
+      "art": "icon:ui-preferences"
+    },
+    {
+      "id": "c20",
+      "kicker": "Khi có sự cố",
+      "headline": "Báo ngay, đừng tự xử lý",
+      "lines": [
+        "Cô lập: rút dây mạng, tắt Wi-Fi, không tắt nguồn",
+        "Báo Tổ CNTT, lãnh đạo khoa; lộ dữ liệu thì báo cả Tổ BVDLCN",
+        "Không xóa tệp, không cài phần mềm lạ, không trả tiền chuộc",
+        "Ghi lại thời điểm, hiện tượng, thao tác đã làm"
+      ],
+      "voice": "Khi có sự cố: cô lập máy bằng cách rút dây mạng, nhưng không tắt nguồn. Báo ngay Tổ công nghệ thông tin và lãnh đạo khoa, nếu lộ dữ liệu thì báo cả Tổ bảo vệ dữ liệu cá nhân. Không xóa tệp, không cài phần mềm lạ, không trả tiền chuộc. Và ghi lại thời điểm, hiện tượng, những gì đã làm.",
+      "art": "icon:alert"
+    },
+    {
+      "id": "c21",
+      "style": "stat",
+      "kicker": "Tổ ứng cứu sự cố vào cuộc",
+      "headline": "Có mặt tại hiện trường trong vòng",
+      "value": 15,
+      "suffix": " phút",
+      "sub": "Khôi phục dịch vụ chính trong vòng 4 giờ.",
+      "voice": "Khi nhận tin báo, Tổ ứng cứu sự cố có mặt trong vòng mười lăm phút, và khôi phục dịch vụ chính trong vòng bốn giờ."
+    },
+    {
+      "id": "c22",
+      "style": "shot",
+      "kicker": "Lộ dữ liệu người bệnh",
+      "headline": "Che giấu sự cố còn nghiêm trọng hơn chính sự cố",
+      "photo": "th-bao-lo-du-lieu.png",
+      "voice": "Khi phát hiện lộ dữ liệu người bệnh, hãy báo ngay Tổ bảo vệ dữ liệu cá nhân và Tổ công nghệ thông tin. Giám đốc sẽ báo cáo cơ quan chức năng và người bị ảnh hưởng. Che giấu sự cố còn nghiêm trọng hơn chính sự cố đó.",
+      "layout": "full"
+    },
+    {
+      "id": "c23",
+      "kicker": "Bệnh viện sẽ kiểm tra",
+      "headline": "Kiểm tra thật, không báo trước",
+      "lines": [
+        "Nhật ký truy cập FPT.eHospital, LIS, PACS được rà soát",
+        "Email lừa đảo giả lập trong Tuần lễ an toàn thông tin",
+        "Tổng vệ sinh mã độc quý II, quý IV, kiểm soát USB"
+      ],
+      "voice": "Bệnh viện sẽ kiểm tra thật. Nhật ký truy cập của các phần mềm được rà soát định kỳ. Thư lừa đảo giả lập được gửi đột xuất trong Tuần lễ an toàn thông tin. Và mã độc được tổng vệ sinh hai lần mỗi năm, kèm kiểm soát u ét bê trên các máy trạm.",
+      "art": "icon:lab-search"
+    },
+    {
+      "id": "c24",
+      "kicker": "Mười quy tắc vàng · phần một",
+      "headline": "Năm điều đầu tiên",
+      "lines": [
+        "Tài khoản của ai người nấy dùng",
+        "Mật khẩu mạnh, giữ bí mật",
+        "Rời máy là khóa màn hình",
+        "Chỉ xem hồ sơ khi phục vụ công việc",
+        "Không chụp, không gửi, không đăng thông tin người bệnh"
+      ],
+      "voice": "Để khép lại bài ba, mười quy tắc vàng. Tài khoản của ai người nấy dùng. Mật khẩu mạnh, giữ bí mật. Rời máy là khóa màn hình. Chỉ xem hồ sơ khi phục vụ công việc. Không chụp, không gửi, không đăng thông tin người bệnh.",
+      "art": "icon:star-large"
+    },
+    {
+      "id": "c25",
+      "kicker": "Mười quy tắc vàng · phần hai",
+      "headline": "Năm điều còn lại",
+      "lines": [
+        "Nghi ngờ: Dừng lại – Kiểm tra – Báo cáo",
+        "Không USB lạ, không cài phần mềm, không tắt diệt virus",
+        "Không tự lắp Wi-Fi, 4G, bộ chia mạng",
+        "Không giao mã PIN, OTP chữ ký số",
+        "Sự cố: rút dây mạng, không tắt máy, báo ngay"
+      ],
+      "voice": "Khi nghi ngờ thì dừng lại, kiểm tra, báo cáo. Không cắm u ét bê lạ, không cài phần mềm, không tắt diệt vi rút. Không tự lắp oai phai hay bộ chia mạng. Không giao mã pin, mã ô tê pê chữ ký số cho ai. Và khi có sự cố, rút dây mạng, không tắt máy, báo ngay.",
+      "art": "icon:award-ribbon"
+    }
+  ]
+}

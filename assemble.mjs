@@ -163,7 +163,7 @@ export async function assemble({ scenes, fps, gap, exec, root, name, outDir, bas
     "-c:a", "pcm_s16le", mixWav], { maxBuffer: 1 << 24 });
   const loud = await master(exec, mixWav, silent, withAudio, lufs);
 
-  return { silent, withAudio, joins: joins.filter(Boolean), loud,
+  return { silent, withAudio, joins: joins.filter(Boolean), loud, starts,
     cues: cues.map((c) => `${c.name}@${c.at.toFixed(2)}s`) };
 }
 
@@ -197,6 +197,10 @@ async function sfxCues(scenes, joins, starts, d, root, vol) {
     const hit = starts[i];
     out.push({ name: s.sfx, file: join(root, "assets", "sfx", e.file), mono: !!e.mono,
       at: Math.max(0, hit - e.peak), gainDb: e.gainDb + volDb });
+  });
+  // "page" scenes bring their own foley, synthesised on their frames (tools/page-sfx.py)
+  scenes.forEach((s, i) => {
+    if (s.pageSfx) out.push({ name: `page:${s.id}`, file: s.pageSfx, mono: true, at: starts[i], gainDb: (s.pageSfxDb ?? -8) + volDb });
   });
   return out;
 }

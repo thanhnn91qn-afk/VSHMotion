@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+html,body{margin:0;background:#071e33;overflow:hidden;font-family:BVP,sans-serif}
+canvas{display:block}
+#ui{position:absolute;inset:0;pointer-events:none}
+#kicker{position:absolute;left:96px;top:84px;font:700 24px BVP;letter-spacing:4px;text-transform:uppercase;
+  color:#071e33;background:#7ff0c8;padding:10px 22px;border-radius:6px;opacity:0}
+#headline{position:absolute;left:96px;top:140px;width:760px;font:800 60px/1.14 BVP;color:#fff;margin:0;opacity:0;
+  text-shadow:0 2px 18px rgba(7,30,51,.95),0 0 6px rgba(7,30,51,.9)}
+#lines{position:absolute;left:96px;top:420px;width:640px}
+.ln{font:600 34px/1.3 BVP;color:#e6f7f1;padding:14px 0 14px 26px;border-left:5px solid #7ff0c8;margin-bottom:18px;
+  background:linear-gradient(90deg,rgba(127,240,200,.14),rgba(127,240,200,0));opacity:0}
+#logo{position:absolute;right:40px;bottom:32px;width:300px}
+</style></head><body>
+<div id="ui"><div id="kicker"></div><h1 id="headline"></h1><div id="lines"></div><img id="logo"></div>
+<script type="module">
+/**
+ * A 3D server room in three.js: the rack builds itself unit by unit, data runs
+ * along the cables, and a protective dome closes over it as the narration
+ * reaches the last line. Text stays in HTML (Vietnamese diacritics, sharp type).
+ * params: { racks: 3 }
+ */
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { V, C, cue, loadFonts, loadImage } from "/pages/_shared/vsh.js";
+import { clamp, seg, eo, eio, back, mulberry, TAU } from "/core/lib.js";
+
+const W = V.w, H = V.h;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(C.navy);
+scene.fog = new THREE.Fog(C.navy, 14, 34);
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+
+scene.add(new THREE.HemisphereLight(0xbfe9ff, 0x071e33, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(6, 10, 7); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7ff0c8, 1.2); rim.position.set(-8, 4, -6); scene.add(rim);
+
+// floor: dark disc + glowing grid
+const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshStandardMaterial({ color: 0x0b2a45, roughness: 0.85 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new THREE.GridHelper(24, 24, 0x1d6b8f, 0x123c5c); grid.position.y = 0.002; scene.add(grid);
+
+// racks
+const R = mulberry(11);
+const nRacks = V.params.racks || 3, UNITS = 8;
+const unitGeo = new THREE.BoxGeometry(1.5, 0.34, 1.1);
+const ledGeo = new THREE.BoxGeometry(0.9, 0.04, 0.02);
+const units = [];
+for (let r = 0; r < nRacks; r++) {
+  const x = (r - (nRacks - 1) / 2) * 2.1;
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.7, UNITS * 0.4 + 0.3, 1.2),
+    new THREE.MeshStandardMaterial({ color: 0x0f2f4d, metalness: 0.6, roughness: 0.4, transparent: true, opacity: 0.35 }));
+  frame.position.set(x, (UNITS * 0.4 + 0.3) / 2, 0); scene.add(frame);
+  for (let u = 0; u < UNITS; u++) {
+    const m = new THREE.Mesh(unitGeo, new THREE.MeshStandardMaterial({ color: 0x1b4a70, metalness: 0.5, roughness: 0.35 }));
+    const led = new THREE.Mesh(ledGeo, new THREE.MeshStandardMaterial({ color: 0x7ff0c8, emissive: 0x7ff0c8, emissiveIntensity: 0 }));
+    led.position.set(-0.1, 0, 0.56); m.add(led);
+    scene.add(m);
+    units.push({ m, led, x, y: 0.35 + u * 0.4, order: r * UNITS + u, blink: R() * TAU });
+  }
+}
+// data packets running along cables from rack tops to a hub
+const hub = new THREE.Vector3(0, 5.2, -1.2);
+const packets = [];
+for (let r = 0; r < nRacks; r++) {
+  const x = (r - (nRacks - 1) / 2) * 2.1;
+  const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x, UNITS * 0.4 + 0.45, 0), new THREE.Vector3(x * 0.6, 5.4, 0.4), hub);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.025, 6), new THREE.MeshBasicMaterial({ color: 0x1d6b8f }));
+  scene.add(tube);
+  for (let k = 0; k < 3; k++) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xaffff0 }));
+    scene.add(p); packets.push({ p, curve, phase: k / 3 + r * 0.17 });
+  }
+}
+// shield dome: wireframe that rises around the room
+const dome = new THREE.Mesh(new THREE.SphereGeometry(6.2, 48, 24, 0, TAU, 0, Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: 0x7ff0c8, wireframe: true, transparent: true, opacity: 0 }));
+scene.add(dome);
+const domeSkin = new THREE.Mesh(dome.geometry, new THREE.MeshBasicMaterial({ color: 0x7ff0c8, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+scene.add(domeSkin);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.5, 0.82));
+composer.addPass(new OutputPass());
+
+// HTML overlay
+const $ = (id) => document.getElementById(id);
+$("kicker").textContent = V.kicker; $("headline").textContent = V.headline;
+const lineEls = V.lines.map((t) => { const d = document.createElement("div"); d.className = "ln"; d.textContent = t; $("lines").appendChild(d); return d; });
+if (!V.kicker) $("kicker").style.display = "none";
+
+const buildEnd = Math.min(V.dur * 0.45, 3.2);
+const domeAt = V.lines.length ? cue(V.lines.length - 1) + 0.4 : V.dur * 0.55;
+
+window.render = (t) => {
+  // camera: a slow orbit and a push in, never still
+  const a = -0.55 + 0.32 * eio(t / V.dur);
+  const dist = 15.5 - 2.2 * eio(t / V.dur);
+  cam.position.set(Math.sin(a) * dist + 3.2, 6.2 - 0.8 * eio(t / V.dur), Math.cos(a) * dist);
+  cam.lookAt(-2.6 + 0.4 * eio(t / V.dur), 2.1, 0);
+
+  // units drop in, one after another
+  for (const u of units) {
+    const t0 = 0.15 + (u.order / units.length) * buildEnd;
+    const p = clamp((t - t0) / 0.45);
+    u.m.position.set(u.x, u.y + (1 - back(p, 1.4)) * 2.5, 0);
+    u.m.scale.setScalar(p > 0 ? 1 : 0.0001);
+    // LEDs come on after the unit lands and blink on their own seeded rhythm
+    const on = clamp((t - t0 - 0.4) / 0.3);
+    u.led.material.emissiveIntensity = on * (1.2 + 0.8 * Math.sin(t * 5 + u.blink));
+  }
+  for (const k of packets) {
+    const run = clamp((t - buildEnd) / 0.6);
+    const u = (t * 0.45 + k.phase) % 1;
+    k.p.position.copy(k.curve.getPoint(u));
+    k.p.visible = run > 0;
+  }
+  const d = eo(clamp((t - domeAt) / 1.1));
+  dome.scale.set(1, Math.max(0.0001, d), 1);
+  dome.material.opacity = 0.55 * d;
+  domeSkin.scale.copy(dome.scale);
+  domeSkin.material.opacity = 0.07 * d;
+  dome.rotation.y = t * 0.15; domeSkin.rotation.y = dome.rotation.y;
+
+  composer.render();
+
+  // overlay
+  const ki = eo(seg(t, 0.1, 0.6)), hi = eo(seg(t, 0.3, 1.0));
+  $("kicker").style.opacity = ki; $("kicker").style.transform = `translateY(${(1 - ki) * 16}px)`;
+  $("headline").style.opacity = hi; $("headline").style.transform = `translateY(${(1 - hi) * 26}px)`;
+  lineEls.forEach((el, i) => {
+    const p = eo(seg(t, cue(i) - 0.1, cue(i) + 0.45));
+    el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -40}px)`;
+  });
+};
+window.TEXTS = (t) => {
+  const out = [];
+  const box = (id, el) => { const r = el.getBoundingClientRect(); if (+el.style.opacity > 0.9) out.push({ id, text: el.textContent, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }); };
+  box("headline", $("headline")); lineEls.forEach((el, i) => box("l" + i, el));
+  return out;
+};
+// foley for tools/page-sfx.py: each unit clacks into its slot, the dome sweeps shut and chimes
+window.EV = [
+  ...units.map((u) => ({ t: 0.15 + (u.order / units.length) * buildEnd + 0.3, sfx: "clack", gain: 0.25, pan: u.x / 4 })),
+  { t: domeAt, sfx: "whoosh", gain: 0.5, d: 0.9 },
+  { t: domeAt + 0.9, sfx: "ding", gain: 0.45 },
+];
+window.DUR = V.dur;
+
+await loadFonts();
+const logo = await loadImage(V.logo).catch(() => null);
+if (logo) $("logo").src = logo.src; else $("logo").remove();
+window.render(0);
+window.READY = true;
+</script></body></html>
